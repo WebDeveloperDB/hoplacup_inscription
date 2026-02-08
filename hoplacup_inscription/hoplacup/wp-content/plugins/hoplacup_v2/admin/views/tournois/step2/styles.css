@@ -1,0 +1,1328 @@
+.container-wrap {
+    animation: fadeIn 0.3s ease-out;
+}
+.wrap{
+    margin: 0;
+    padding: var(--spacing-lg)
+}
+/* ================= Variables CSS pour une meilleure cohérence ================= */
+:root {
+    --secondary-color: #4CAF50;
+    --secondary-dark: #3d8b40;
+    --accent-color: #ff5722;
+    --danger-color: #ff5a5f;
+    --danger-dark: #e5484d;
+    
+    /* Couleurs neutres */
+    --text-color: #333;
+    --text-light: #666;
+    --text-lighter: #777;
+    --text-muted: #95a5a6;
+    --border-light: #d1d9e6;
+    --bg-light: #f8f9fa;
+    --bg-lighter: #f9f9f9;
+    --bg-white: #fff;
+    
+    /* Box shadow */
+    --shadow-sm: 0 2px 5px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 4px 15px rgba(0, 0, 0, 0.1);
+    
+    /* Border radius */
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 10px;
+    
+    /* Typographie */
+    --font-family: 'Roboto', Arial, sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.85rem;
+    --font-size-base: 0.95rem;
+    --font-size-md: 1.1rem;
+    --font-size-lg: 1.3rem;
+    --font-size-xl: 1.5rem;
+    
+    /* Transitions */
+    --transition-fast: 0.2s;
+    --transition-normal: 0.3s;
+}
+/* ================= Styles de base ================= */
+
+
+/* ================= Composants communs ================= */
+/* Boutons */
+.button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all var(--transition-fast);
+    font-size: var(--font-size-base);
+}
+
+.button-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.button-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.button-secondary {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+.button-secondary:hover {
+    background-color: var(--secondary-dark);
+}
+
+.button-danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.button-danger:hover {
+    background-color: var(--danger-dark);
+}
+
+.add-phase-button {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: 10px 20px;
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-base);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+    margin-bottom: var(--spacing-sm);
+}
+
+.add-phase-button:hover {
+    background-color: var(--secondary-dark);
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: var(--font-size-md);
+    padding: var(--spacing-xs);
+    transition: color var(--transition-fast);
+}
+
+.action-btn:hover {
+    color: var(--primary-color);
+}
+
+.action-btn.button-delete {
+    background-color: var(--danger-color);
+    color: white;
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-xs);
+    display: flex;
+    align-items: center;
+    transition: background-color var(--transition-fast);
+}
+
+.action-btn.button-delete:hover {
+    background-color: var(--danger-dark);
+}
+
+.delete-poule:hover {
+    color: var(--danger-color);
+    transition: color var(--transition-fast);
+}
+
+/* ================= Conteneurs principaux ================= */
+.container-step2 {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    gap: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    width: 75%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.container-liste-phase {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-family);
+}
+
+.container-equipes {
+    display: flex;
+    margin: 0 auto;
+    gap: var(--spacing-lg);
+}
+
+/* ================= Phase Header ================= */
+.phase-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.phase-header h3 {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    color: var(--text-color);
+}
+
+.phase-header h1 {
+    margin: 0;
+    font-size: var(--font-size-xl);
+}
+
+.phase-header .edit-btn {
+    border: none;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--transition-normal);
+}
+
+.phase-header .edit-btn i {
+    font-size: var(--font-size-xl);
+}
+
+/* ================= Phase List ================= */
+.phase-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    width: 100%;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+}
+
+.phase-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    max-width: 200px;
+}
+
+.selected-phase .phase-item {
+    background-color: #e0e0e0;
+}
+
+.titre-phase {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+/* ================= Timeline horizontale ================= */
+.tournament-timeline {
+    margin: var(--spacing-lg) 0;
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-xl);
+    background-color: var(--bg-light);
+    box-shadow: var(--shadow-md);
+}
+
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.timeline-dates {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: var(--spacing-sm);
+}
+
+.date-start, .date-end {
+    font-size: var(--font-size-sm);
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-white);
+    padding: 5px 10px;
+    border-radius: 15px;
+    box-shadow: var(--shadow-sm);
+}
+
+.date-start i, .date-end i {
+    margin-right: var(--spacing-xs);
+    color: var(--text-light);
+}
+
+.timeline-container {
+    position: relative;
+    padding: var(--spacing-lg) 0 var(--spacing-md);
+}
+
+.timeline-graduations {
+    position: relative;
+    height: 20px;
+    margin-bottom: var(--spacing-md);
+}
+
+.graduation {
+    position: absolute;
+    transform: translateX(-50%);
+}
+
+.graduation-tick {
+    height: 12px;
+    width: 1px;
+    background-color: #bbb;
+    margin: 0 auto;
+}
+
+.graduation-label {
+    font-size: var(--font-size-xs);
+    color: var(--text-light);
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.timeline-bar {
+    position: relative;
+    height: 70px;
+    background-color: #e9ecef;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+    margin-bottom: var(--spacing-lg);
+}
+
+.timeline-now {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    z-index: 10;
+}
+
+.now-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 100%;
+    background-color: var(--accent-color);
+    animation: pulse 2s infinite;
+}
+
+.now-label {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--accent-color);
+    color: white;
+    font-size: var(--font-size-xs);
+    padding: 3px 10px;
+    border-radius: 12px;
+    white-space: nowrap;
+    box-shadow: 0 2px 5px rgba(255,87,34,0.3);
+}
+
+.timeline-phase {
+    position: absolute;
+    height: 100%;
+    top: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+}
+
+.timeline-phase:hover {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.7), var(--shadow-md);
+    transform: translateY(-3px);
+    z-index: 5;
+}
+
+.timeline-phase.active {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8), var(--shadow-lg);
+    z-index: 6;
+}
+
+.timeline-phase.selected {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 1), 0 5px 15px rgba(0,0,0,0.3);
+    transform: translateY(-4px);
+    z-index: 7;
+}
+
+.phase-content {
+    padding: 8px 12px;
+    color: white;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.phase-name {
+    font-weight: bold;
+    font-size: var(--font-size-base);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.2);
+}
+
+.phase-dates {
+    font-size: var(--font-size-xs);
+    opacity: 0.9;
+    display: none;
+    margin-top: 3px;
+}
+
+.timeline-phase:hover .phase-dates {
+    display: block;
+}
+
+/* ================= Légende des phases ================= */
+.timeline-legend {
+    margin-top: var(--spacing-xl);
+    background-color: var(--bg-white);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow-md);
+}
+
+.legend-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--spacing-sm);
+}
+
+.legend-item-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: background-color var(--transition-fast);
+    background-color: var(--bg-lighter);
+    cursor: pointer;
+}
+
+.legend-item-container:hover {
+    background-color: #f3f3f3;
+}
+
+.legend-item-container.selected {
+    background-color: rgba(66, 133, 244, 0.08);
+    box-shadow: var(--shadow-sm);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+    flex-grow: 1;
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+.legend-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.legend-color {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    margin-right: var(--spacing-md);
+    flex-shrink: 0;
+}
+
+.legend-name {
+    font-size: var(--font-size-base);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.legend-dates {
+    font-size: var(--font-size-xs);
+    color: var(--text-lighter);
+    margin-top: 2px;
+}
+
+.delete-phase {
+    display: flex;
+    align-items: center;
+    opacity: 0.7;
+    transition: opacity var(--transition-fast);
+    padding-right: var(--spacing-xs);
+}
+
+.legend-item-container:hover .delete-phase {
+    opacity: 1;
+}
+
+/* ================= Section détails de la phase sélectionnée ================= */
+.selected-phase-details {
+    background-color: var(--bg-lighter);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    border-left: 4px solid #4285F4;
+    box-shadow: var(--shadow-sm);
+    animation: fadeIn var(--transition-normal) ease-in-out;
+}
+
+.selected-phase-details h3 {
+    margin: 0 0 var(--spacing-md) 0;
+    font-size: var(--font-size-md);
+    color: var(--text-color);
+}
+
+.phase-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+}
+
+.phase-info-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    color: var(--text-light);
+}
+
+.phase-info-item:first-child {
+    justify-content: flex-start;
+}
+
+.phase-info-item i {
+    color: var(--text-light);
+    font-size: var(--font-size-sm);
+}
+
+/* ================= Poules et conteneurs ================= */
+.container-phase {
+    flex: 1;
+
+    padding: var(--spacing-lg);
+}
+
+.liste-des-equipes {
+    margin-top: 15px    ;
+    width: 320px;
+    background-color: var(--bg-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: var(--spacing-lg);
+    align-self: flex-start;
+}
+
+.poule-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+
+.poule {
+    background-color: var(--bg-white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    padding: var(--spacing-md);
+    border: 1px solid var(--border-color);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+.container-poule-action{
+    border-bottom: 1px solid #eee;
+    padding: 5px 0;
+    margin-bottom: var(--spacing-sm);
+}
+.poule .NomPoule {
+    font-weight: 600;
+    font-size: var(--font-size-md);
+    color: var(--text-color);
+    background: none;
+    border: none;
+    width: calc(100% - 70px);
+}
+
+/* ================= Zone de drop ================= */
+.drop-zone {
+    min-height: 150px;
+    background-color: var(--bg-light);
+    border: 2px dashed var(--border-light);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+    transition: all var(--transition-normal);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    align-content: flex-start;
+}
+
+.drop-zone p {
+    color: var(--text-muted);
+    text-align: center;
+    width: 100%;
+    margin: auto 0;
+}
+
+.drop-hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary-dark);
+}
+
+/* ================= Équipes ================= */
+.equipe {
+    background-color: var(--primary);
+    color: white;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    margin: var(--spacing-xs);
+    cursor: move;
+    font-size: var(--font-size-sm);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    max-width: calc(100% - 10px);
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.equipe:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.equipe.dragging {
+    opacity: 0.7;
+    transform: scale(1.05);
+}
+
+/* ================= Liste des équipes (à droite) ================= */
+.liste-des-equipes h2 {
+    font-size: var(--font-size-lg);
+    color: var(--text-color);
+    margin-top: 0;
+    margin-bottom: var(--spacing-lg);
+    font-weight: 600;
+}
+
+.filter-form {
+    background-color: var(--bg-light);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-lg);
+    border: 1px solid var(--border-color);
+}
+
+.filter-form h3 {
+    font-size: var(--font-size-md);
+    margin-top: 0;
+    margin-bottom: var(--spacing-md);
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.filter-form label {
+    display: inline-block;
+    margin-right: var(--spacing-sm);
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.filter-form select {
+    height: 35px;
+    padding: 0 var(--spacing-sm);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    margin-right: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    background-color: var(--bg-white);
+    outline: none;
+    width: 100%;
+}
+
+.team-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    background-color: var(--bg-light);
+    border-radius: var(--radius-md);
+    border: 2px dashed var(--border-light);
+    min-height: 100px;
+}
+
+.team-list-hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary-color);
+}
+
+/* ================= Tooltips pour les phases ================= */
+.phase-tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-5px);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-fast) ease;
+    white-space: nowrap;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+    width: max-content;
+    max-width: 200px;
+}
+
+.phase-tooltip:after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -6px;
+    border-width: 6px;
+    border-style: solid;
+    border-color: rgba(0, 0, 0, 0.8) transparent transparent transparent;
+}
+
+.phase-tooltip.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.tooltip-header {
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.tooltip-dates {
+    font-size: var(--font-size-xs);
+    opacity: 0.9;
+}
+
+/* ================= Formulaires ================= */
+.add-poule-form, .add-classement-match-form {
+    display: flex;
+    align-items: center;
+    margin: var(--spacing-sm) 0;
+}
+
+.add-poule-form input[type="text"] {
+    height: 38px;
+    padding: 0 15px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    margin-right: var(--spacing-sm);
+    outline: none;
+    transition: border-color var(--transition-normal);
+}
+
+.add-poule-form input[type="text"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+/* ================= Modal ================= */
+.modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.modal-content {
+    background: var(--bg-white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    max-width: 500px;
+    width: 100%;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+}
+
+.modal-content h3 {
+    margin-top: 0;
+    margin-bottom: var(--spacing-lg);
+    font-size: var(--font-size-xl);
+    text-align: center;
+}
+
+.modal-content form label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: bold;
+    color: var(--text-color);
+}
+
+.input-container {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.input-container input[type="text"] {
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: var(--radius-sm);
+    font-size: 1em;
+    box-sizing: border-box;
+}
+
+#edit-poule-name {
+    flex: 1;
+}
+
+.numero-container {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.numero-label {
+    font-size: var(--font-size-sm);
+    color: var(--text-light);
+    font-weight: bold;
+}
+
+.poule-numero {
+    width: 60px;
+    background-color: #f5f5f5;
+    color: var(--text-light);
+    border: 1px solid #ccc;
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    cursor: not-allowed;
+    text-align: center;
+}
+
+.modal-content form button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color var(--transition-normal) ease;
+    display: block;
+    margin: 0 auto;
+}
+
+.modal-content form button:hover {
+    background-color: var(--primary-dark);
+}
+
+.close {
+    position: absolute;
+    top: var(--spacing-sm);
+    right: var(--spacing-md);
+    font-size: 24px;
+    cursor: pointer;
+    color: #aaa;
+    transition: color var(--transition-normal) ease;
+}
+
+.close:hover {
+    color: #000;
+}
+
+/* ================= Composants des checkboxes personnalisés ================= */
+.custom-checkbox {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+}
+
+.custom-checkbox input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.custom-checkbox .checkmark {
+    position: relative;
+    height: 20px;
+    width: 20px;
+    background-color: var(--bg-white);
+    border: 2px solid #ccc;
+    border-radius: 3px;
+    transition: all var(--transition-normal) ease;
+}
+
+.custom-checkbox:hover input ~ .checkmark {
+    border-color: var(primary);
+}
+
+.custom-checkbox input:checked ~ .checkmark {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.custom-checkbox .checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.custom-checkbox input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.custom-checkbox .label-text {
+    margin-left: var(--spacing-sm);
+    font-weight: 500;
+}
+
+/* ================= Conteneurs de checkboxes et boutons ================= */
+.checkbox-button-container {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.checkbox-button-container label {
+    margin: 0;
+}
+
+.checkbox-button-container input[type="checkbox"] {
+    margin: 0;
+}
+
+/* ================= Titres de phase ================= */
+.phase-title {
+    margin: var(--spacing-md) 0 var(--spacing-sm) 0;
+    font-size: var(--font-size-md);
+    color: var(--text-color);
+    width: 100%;
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* ================= Pagination ================= */
+.pagination {
+    margin-top: var(--spacing-lg);
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-xs);
+}
+
+.pagination button {
+    margin: 0 var(--spacing-xs);
+    padding: 6px 12px;
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+}
+
+.pagination button:hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary-color);
+}
+
+.pagination button.active {
+    background-color: var(--primary-dark);
+    color: white;
+    font-weight: bold;
+    border-color: var(--primary-dark);
+}
+
+/* Animations et effets visuels */
+.loading-skeleton {
+    padding: 10px;
+    width: 100%;
+  }
+  
+  .skeleton-team {
+    height: 50px;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    border-radius: 4px;
+    animation: skeleton-loading 1.5s infinite;
+  }
+  
+  @keyframes skeleton-loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  
+  .drop-highlight {
+    box-shadow: 0 0 0 2px #007bff;
+    background-color: rgba(0, 123, 255, 0.08);
+  }
+  
+  .pulse-animation {
+    animation: pulse 1.5s infinite;
+  }
+  
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+  }
+  
+  .team-list-active {
+    background-color: rgba(0, 123, 255, 0.05);
+    border: 2px dashed #007bff;
+  }
+  
+  .dragging-active .drop-zone:not(.drop-highlight) {
+    opacity: 0.7;
+  }
+  
+  .loading-indicator {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+  }
+  
+  .is-loading {
+    position: relative;
+    min-height: 50px;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+  
+  .is-loading::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.4);
+    z-index: 1;
+  }
+  
+  /* Style amélioré pour l'overlay de chargement global */
+  #global-loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.7);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(3px);
+  }
+  
+  .spinner-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .spinner-border {
+    width: 3rem;
+    height: 3rem;
+    border-width: 0.25em;
+    color: #007bff;
+  }
+  
+  .spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+  }
+  
+  .error-container {
+    text-align: center;
+    padding: 20px;
+    background-color: #fff8f8;
+    border: 1px solid #ffd0d0;
+    border-radius: 8px;
+  }
+  
+  .error-icon {
+    font-size: 2em;
+    color: #dc3545;
+    margin-bottom: 10px;
+  }
+  
+  .retry-button {
+    margin-top: 10px;
+    padding: 5px 15px;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .retry-button:hover {
+    background-color: #e9ecef;
+  }
+  
+  /* Animation pour la transition des équipes */
+  .liste-des-equipes {
+    transition: opacity 0.2s ease-in-out;
+  }
+
+/* ================= Section flottante lors du scroll ================= */
+.sticky-list {
+    position: sticky;
+    top: 32px; /* Pour l'administration WordPress */
+    z-index: 50;
+    transition: box-shadow var(--transition-normal);
+}
+
+.sticky-list.scrolled {
+    box-shadow: var(--shadow-lg);
+}
+
+/* ================= Texte de placeholder ================= */
+.placeholder-text {
+    color: var(--text-muted);
+    text-align: center;
+    width: 100%;
+    margin: auto 0;
+    font-style: italic;
+    padding: var(--spacing-md) 0;
+}
+
+/* ================= Bouton de suppression de phase ================= */
+.action-btn.button-delete {
+    background-color: var(--danger-color);
+    color: white;
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    transition: background-color var(--transition-fast);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+}
+
+.action-btn.button-delete:hover {
+    background-color: var(--danger-dark);
+}
+
+.action-btn.button-delete i {
+    font-size: var(--font-size-sm);
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 1200px) {
+    .container-step2 {
+        width: 90%;
+    }
+    
+    .timeline-phase .phase-name {
+        font-size: var(--font-size-sm);
+    }
+}
+
+@media (max-width: 992px) {
+    .container-equipes {
+        flex-direction: column;
+    }
+    
+    .liste-des-equipes {
+        width: 100%;
+        order: -1; /* Affiche la liste des équipes en premier sur mobile */
+        margin-bottom: var(--spacing-lg);
+    }
+    
+    .filter-form {
+        margin-bottom: var(--spacing-md);
+    }
+    
+    .legend-items {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+    
+    .phase-list {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 768px) {
+    .container-step2 {
+        width: 95%;
+        padding: var(--spacing-sm);
+    }
+    
+    .poule-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .timeline-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .timeline-dates {
+        margin-top: var(--spacing-md);
+    }
+    
+    .timeline-bar {
+        height: 50px;
+    }
+    
+    .phase-content {
+        padding: 5px 8px;
+    }
+    
+    .phase-name {
+        font-size: var(--font-size-sm);
+    }
+    
+    .tournament-timeline {
+        padding: var(--spacing-md);
+    }
+}
+
+@media (max-width: 576px) {
+    .phase-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .phase-header .edit-btn {
+        margin-top: var(--spacing-sm);
+    }
+    
+    .timeline-phase:hover {
+        transform: none;
+    }
+    
+    .timeline-phase.selected {
+        transform: translateY(-2px);
+    }
+    
+    .phase-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .phase-info-item {
+        justify-content: flex-start;
+    }
+    
+    .timeline-legend {
+        padding: var(--spacing-sm);
+    }
+    
+    .legend-items {
+        grid-template-columns: 1fr;
+    }
+    
+    .legend-name {
+        font-size: var(--font-size-sm);
+    }
+    
+    .add-phase-button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ================= Support de l'impression ================= */
+@media print {
+    .container-step2 {
+        width: 100%;
+        max-width: none;
+    }
+    
+    .phase-header .edit-btn,
+    .add-phase-button,
+    .action-btn.button-delete,
+    .navbar-etapes {
+        display: none;
+    }
+    
+    .tournament-timeline,
+    .phase-list,
+    .selected-phase-details,
+    .timeline-legend,
+    .container-phase,
+    .liste-des-equipes {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+    
+    .timeline-phase:hover {
+        transform: none;
+        box-shadow: none;
+    }
+    
+    .equipe:hover {
+        transform: none;
+        box-shadow: none;
+    }
+}
+

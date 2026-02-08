@@ -1,0 +1,808 @@
+/* Styles de base harmonisés */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Rubik', sans-serif;
+    background: linear-gradient(135deg, #f0f8ff, #e6f2ff); /* Fond plus cohérent avec le coming soon */
+    color: #333;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+main {
+    flex: 1;
+    padding: 0;
+    position: relative;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #004c80, #006dba);
+    color: #fff;
+    padding: 10px 20px;
+    position: relative;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Section gauche : Logo et titre */
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.header-left img {
+    height: 80px;
+    width: auto;
+    margin-right: 15px;
+}
+
+.header-left .titre-tournoi {
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* Même ombre que coming soon */
+}
+
+/* Section centrale : Informations sur le tournoi */
+.header-center {
+    flex: 1;
+    text-align: center;
+}
+
+.header-center .tournoi-nom {
+    font-size: 2.2rem; /* Harmonisé avec coming soon */
+    margin: 0 0 10px 0;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.header-center .tournoi-status {
+    display: inline-block;
+    padding: 6px 15px;
+    background-color: #ffcc00;
+    color: #333;
+    font-weight: bold;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.header-center .periode-tournoi {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.header-center .compte-a-rebours,
+.header-center #tournoi-countdown {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ffcc00;
+    margin-top: 5px;
+}
+
+/* Section droite : Affichage de l'heure actuelle et date */
+.header-right {
+    text-align: right;
+}
+
+.header-right .horloge-server {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.header-right .date-actuelle {
+    font-size: 1.1rem;
+    opacity: 0.8;
+}
+
+* Styles pour les titres */
+h2 {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+    color: #004c80;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+
+
+h3 {
+    font-size: 1.8rem;
+    text-align: center;
+    margin: 5px 0 15px;
+    color: #004c80;
+}
+
+h4 {
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 10px;
+    color: #006dba;
+}
+
+/* Loader et informations d'absence de données */
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 50vh;
+    gap: 20px;
+}
+
+.loader {
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #004c80;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Styles modifiés pour l'écran Coming Soon */
+.coming-soon-screen {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    color: #004c80; 
+    z-index: 100; 
+    overflow: hidden;
+}
+
+
+/* Contenu principal de l'écran coming soon */
+.coming-soon-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+}
+
+.water-animation {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    margin-bottom: 30px;
+}
+
+.water-waves-container {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 80px;
+    overflow: hidden;
+}
+
+.water-wave {
+    position: absolute;
+    bottom: 0;
+    width: 200%;
+    height: 100%;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(0,109,186,0.4)" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,117.3C960,107,1056,149,1152,149.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+    background-repeat: repeat-x;
+    background-size: 50% 100%;
+}
+
+.wave1 {
+    animation: wave 20s linear infinite;
+    z-index: 1;
+    opacity: 0.7;
+}
+
+.wave2 {
+    animation: wave 15s linear infinite reverse;
+    z-index: 2;
+    opacity: 0.5;
+    bottom: 10px;
+}
+
+@keyframes wave {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.water-polo-logo {
+    width: 100px;
+    height: 100px;
+    position: absolute;
+    left: 50%;
+    top: 25%;
+    transform: translateX(-50%);
+    animation: float 3s ease-in-out infinite;
+    z-index: 10;
+}
+
+/* Animation de flottement */
+@keyframes float {
+    0% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-15px); }
+    100% { transform: translateX(-50%) translateY(0); }
+}
+
+
+.coming-soon-title {
+    font-size: 3rem;
+    margin-bottom: 30px;
+    font-weight: bold;
+    color: #004c80; /* Couleur harmonisée avec le reste de l'interface */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.message-rotate {
+    font-size: 1.8rem;
+    margin: 20px 0;
+    font-weight: 500;
+    transition: opacity 0.5s ease;
+    text-align: center;
+    color: #006dba; /* Bleu moyen pour meilleure lisibilité */
+}
+
+.info-message {
+    font-size: 1.2rem;
+    color: #555;
+    margin-top: 30px;
+    text-align: center;
+}
+
+ /* 5. SECTION SPONSORS - AMÉLIORÉ */
+ @keyframes slide {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  
+  .sponsors-section {
+    position: relative;
+    background: var(--bg-light);
+    overflow: hidden;
+  }
+  
+  .sponsors-title {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    position: relative;
+  }
+  
+  .sponsors-title:after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 4px;
+    background: var(--secondary-color);
+    border-radius: 2px;
+    animation: growWidth 1.5s ease-out;
+  }
+  
+  .logos {
+    overflow: hidden;
+    background: var(--bg-light);
+    white-space: nowrap;
+    position: relative;
+  }
+
+.logos:before,
+.logos:after {
+  position: absolute;
+  top: 0;
+  width: 250px;
+  height: 100%;
+  content: "";
+  z-index: 2;
+}
+
+.logos:before {
+  left: 0;
+  background: linear-gradient(to left, rgba(255, 255, 255, 0), var(--bg-light));
+}
+
+.logos:after {
+  right: 0;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), var(--bg-light));
+}
+
+.logos:hover .logos-slide {
+  animation-play-state: paused;
+}
+
+.logos-slide {
+  display: inline-block;
+  animation: 30s slide infinite linear;
+}
+
+.logos-slide img {
+  height: 50px;
+  margin: 0 50px;
+  transition: transform 0.4s ease, filter 0.4s ease;
+  vertical-align: middle;
+}
+
+.logos-slide .background {
+  background-color: #000814;
+}
+
+
+  /* ===============================
+   Sélecteur de Tournoi
+=============================== */
+.tournament-selector {
+    padding: 2rem;
+    margin: 2rem auto;
+    max-width: 800px;
+    background-color: #f0f8ff;  /* Fond clair en accord avec le thème water polo */
+    border: 2px solid #005f9e;    /* Utilisation d'une couleur cohérente avec le header */
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.tournament-selector h3 {
+    font-size: 1.8rem;
+    color: #005f9e;
+    margin-bottom: 1rem;
+}
+
+.tournament-card-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 0 1rem;
+}
+
+.tournament-card {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 1rem;
+    width: 260px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-align: left;
+}
+
+.tournament-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.tournament-card.active,
+.tournament-card:focus,
+.tournament-card:active {
+    border: 2px solid #0077cc;
+    background-color: #eef7ff;
+}
+
+.tournament-card h4 {
+    font-size: 1.5rem;
+    color: #005f9e;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.tournament-card p {
+    font-size: 1rem;
+    color: #333;
+    margin: 0.3rem 0;
+}
+
+.tournament-card p strong {
+    color: #005f9e;
+}
+
+/* Styles pour le conteneur principal des matchs */
+.matchs-container {
+    padding: 10px 20px;
+    margin: 0 auto;
+    max-width: 1800px;
+}
+
+/* Titre principal des matchs */
+.matchs-title-container {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #0063b0;
+}
+
+.matchs-title {
+    color: #003c70;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+/* Grille de terrain - adaptative selon le nombre */
+.terrain-grid {
+    display: flex;
+    gap: 15px;
+}
+
+.terrain-grid.line-layout {
+    flex-direction: row;
+    flex-wrap: nowrap;
+}
+
+.terrain-grid.grid-layout {
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.terrain-grid.grid-layout .terrain-card {
+    width: calc(50% - 10px);
+    min-width: 400px;
+}
+
+.terrain-grid.line-layout .terrain-card {
+    flex: 1;
+    min-width: 250px;
+}
+
+/* Carte pour chaque terrain */
+.terrain-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+/* En-tête de terrain avec design amélioré */
+.terrain-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #003c70, #0063b0);
+    color: white;
+    padding: 8px 15px;
+}
+
+.terrain-title {
+    font-size: 1.4rem;
+    margin: 0;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.terrain-info {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Liste des matchs */
+.match-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+}
+
+/* Carte pour chaque match - optimisée pour la hauteur */
+.match-card {
+    padding: 8px;
+    border-radius: 6px;
+    background-color: #f9fbfd;
+    border-left: 4px solid #ddd;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: all 0.2s ease;
+}
+
+
+.match-card.match-upcoming {
+    border-left-color: #3498db;
+}
+
+.match-card.match-soon {
+    border-left-color: #e67e22;
+    background-color: #fff8e1;
+}
+
+.match-card.match-in-progress {
+    border-left-color: #27ae60;
+    background-color: #e8f5e9;
+}
+
+/* Layout compact pour le match */
+.match-compact-layout {
+    display: flex;
+    align-items: center;
+}
+
+/* Date et heure */
+.match-datetime {
+    width: 80px;
+    text-align: center;
+    padding-right: 10px;
+    border-right: 1px dashed #ddd;
+    margin-right: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.match-date {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.match-time {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #333;
+}
+
+.highlight-soon {
+    color: #e74c3c;
+}
+
+/* Badges d'état */
+.live-badge, .soon-badge {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+}
+
+.live-badge {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.soon-badge {
+    background-color: #e67e22;
+    color: white;
+}
+
+/* Contenu du match (équipes + VS) */
+.match-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    gap: 5px;
+}
+
+/* Style pour équipes */
+.team {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.team1 {
+    text-align: right;
+    justify-content: flex-end;
+}
+
+.team2 {
+    text-align: left;
+    justify-content: flex-start;
+}
+
+.logo-container {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.team-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.logo-placeholder {
+    width: 40px;
+    height: 40px;
+    background-color: #f0f0f0;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+
+.team-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #333;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-height: 2.4em;
+}
+
+/* VS entre les équipes */
+.versus {
+    font-weight: 700;
+    color: #777;
+    font-size: 0.9rem;
+    padding: 0 10px;
+    flex-shrink: 0;
+}
+
+/* Information de mise à jour */
+.update-info {
+    text-align: right;
+    color: #777;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+/* États spéciaux */
+.no-data-container {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.no-data-container h2 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.no-data-container p {
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+.refresh-info {
+    font-style: italic;
+    color: #888;
+    font-size: 0.85rem;
+}
+
+/* Pour rendre le tout plus adapté aux écrans de TV */
+@media screen and (min-width: 1600px) {
+    .matchs-title {
+        font-size: 2.5rem;
+    }
+    
+    .terrain-title {
+        font-size: 1.8rem;
+    }
+    
+    .match-time {
+        font-size: 1.4rem;
+    }
+    
+    .team-name {
+        font-size: 1.1rem;
+    }
+    
+    .logo-container, .logo-placeholder {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+/* Pour les petits écrans, passer en colonnes */
+@media screen and (max-width: 1100px) {
+    .terrain-grid.line-layout {
+        flex-wrap: wrap;
+    }
+    
+    .terrain-grid.line-layout .terrain-card {
+        width: 100%;
+    }
+    
+    .terrain-grid.grid-layout .terrain-card {
+        width: 100%;
+    }
+}
+
+/* Indicateur de prochain match */
+.next-match-indicator {
+    font-size: 1.2rem;
+    color: #0063b0;
+    margin-top: 5px;
+    font-weight: 600;
+}
+
+/* Animation en entrée/sortie */
+.matchs-container {
+    transition: opacity 0.5s ease;
+}
+
+/* Pour les écrans TV, augmenter la taille */
+@media screen and (min-width: 1600px) {
+    .next-match-indicator {
+        font-size: 1.5rem;
+    }
+    
+    .update-countdown {
+        font-size: 1rem;
+        margin-top: 5px;
+    }
+    
+    /* Augmenter l'espacement entre les matchs pour une meilleure lisibilité */
+    .match-list {
+        gap: 10px;
+    }
+    
+    /* Augmenter le contraste pour meilleure visibilité */
+    .match-card {
+        border-left-width: 6px;
+    }
+    
+    .match-soon .match-time {
+        color: #e74c3c;
+        font-size: 1.6rem;
+    }
+}
+
+.match-phase{
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-height: 2.4em;
+}
+
+.tournament-selector-button {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 0.9em;
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.tournament-selector-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}

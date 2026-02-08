@@ -1,0 +1,7 @@
+WORDPRESS_PORT=8001
+PMA_PORT=8002
+DB_USER=wordpress
+DB_PASSWORD=wordpress
+DB_NAME=wordpress
+DB_ROOT_PASSWORD=wordpress
+HOST_IP=localhost

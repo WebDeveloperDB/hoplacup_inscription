@@ -1,0 +1,16 @@
+# Sensible Dateien
+hoplacup_inscription/hoplacup/wp-content/plugins/hoplacup/insertbdd/*.json
+
+# WordPress Konfiguration
+wp-config.php
+
+# Datenbanken
+*.sql
+*.sqlite
+
+# Logs
+*.log
+
+# Temporäre Dateien
+.DS_Store
+Thumbs.db

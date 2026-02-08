@@ -1,0 +1,435 @@
+
+.title_clubs_btn_ajout{
+
+    align-items: center;
+    align-content: center;
+    width: 60vw;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    position :relative;
+    left: 10vw;
+    font-size: 4em;
+    top: 2vh;
+}
+
+.clubs_deposite{
+
+    position: relative;
+    width: 90vw;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    grid-template-rows: repeat(5,1fr) ;
+    padding-top: 5vh;
+    left: 2vw;
+    right: 0vw;
+    justify-content: space-between;
+
+}
+.logo_and_name{
+
+    align-items: center;
+    align-content: center;
+    width: 35vw;
+    display: flex;
+    flex-direction: row;
+    font-size: larger;
+}
+
+.club_box{
+    height: 10vh;
+    width: 40vw;
+    margin:1vh;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background-color: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    justify-content: space-between;
+}
+
+.club_box:hover{
+
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    transform: translateY(-3px);
+}
+
+.btn_container{
+
+    width: 10vw;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+}
+
+.btn-delete{
+    background-color: #aa0000;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+.btn-modifier{
+    background-color: #0073aa;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-delete:hover {
+    background-color: #770000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 115, 170, 0.3);
+}
+
+.btn-modifier:hover {
+    background-color: #005177;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 115, 170, 0.3);
+}
+
+.btn_ajout:hover {
+    background-color: #005177;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 115, 170, 0.3);
+}
+
+.btn_ajout{
+
+    height: 4vh;
+    width: 10vw;
+    background-color: #0073aa;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn_delete{
+
+    margin-right: 2vw;
+    height: 5vh;
+    width: 7vw;
+    border-radius: 20px;
+    border-width: 5px;
+    background-color: rgb(243, 103, 103);
+    font-size :1.5em;
+    color: azure;
+    font-weight: bold;
+}
+
+.club_name{
+
+    font-size: 1.5em;
+    margin-left: 2vw;
+}
+
+.main_title{
+
+    padding-left: 1vw;
+    align-content: center;
+    height: 7vh;
+    width: 20vw;
+    font-size: 0.7em;
+    font-weight: bold;
+}
+.club-logo-placeholder{
+
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+}
+
+.pagination{
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 40px;
+    padding: 20px 0;
+}
+
+.pagination-btn{
+
+    min-width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    color: #333;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    padding: 0 12px;
+}
+
+.pagination-btn:hover{
+
+    background-color: #0073aa;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 115, 170, 0.3);
+}
+
+.pagination-btn.active{
+
+    background-color: #0073aa;
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(0, 115, 170, 0.3);
+}
+
+.pagination-btn.disabled{
+
+    background-color: #f5f5f5;
+    color: #ccc;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.pagination-dots{
+
+    color: #666;
+    padding: 0 5px;
+    font-size: 14px;
+}
+
+.lightbox {
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+
+.lightbox.hidden {
+  display: none;
+}
+
+#lightbox_contenues {
+
+
+    border: solid;
+    border-color: lightgray;
+    border-radius: 20px;
+    border-width: 5px;
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    width: 55vw;
+    height: 65vh;
+    max-height: 90vh;
+    position: relative;
+}
+.container_lightbox{
+
+
+    display: flex;
+    flex-direction: row;
+}
+
+#lightbox_click_close {
+
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #333;
+  user-select: none;
+}
+.right_area_box{
+    height: 50vh;
+    width: 50vw;
+    display: flex;
+    flex-direction: column;
+}
+.left_area_box{
+
+    border-right: solid;
+    border-right-color: rgb(243, 101, 101);
+    display: flex;
+    flex-direction: column;
+    height: 50vh;
+    width: 13vw;
+    justify-content: space-between;
+}
+.style_form_club{
+
+padding-right: 2vw;
+align-items: center;
+display: flex;
+flex-direction: column;
+}
+input.style_form_club_adresse{
+
+    border-style: solid;
+    background-color: rgb(221, 245, 252);
+    border-color: rgb(65, 104, 211);
+    border-radius: 20px;
+    border-width: 3px;
+    width: 20vw;
+}
+
+input.style_form_club_pays{
+
+    border-style: solid;
+    background-color: rgb(221, 245, 252);
+    border-color: rgb(65, 104, 211);
+    border-radius: 20px;
+    border-width: 3px;
+    width: 20vw;
+}
+input.style_form_club_nom{
+
+    border-style: solid;
+    background-color: rgb(221, 245, 252);
+    border-color: rgb(65, 104, 211);
+    border-radius: 20px;
+    border-width: 3px;
+    width: 20vw;
+}
+input.style_form_club_logo{
+
+    border-style: solid;
+    background-color: rgb(221, 245, 252);
+    border-color: rgb(65, 104, 211);
+    border-radius: 20px;
+    border-width: 3px;
+    width: 20vw;
+}
+
+.style_btn_submit{
+
+    position: fixed;
+    right : 65.5vw;
+    top: 68vh;
+    margin-top: 30px;
+    height: 4vh;
+    width: 10vw;
+    background-color: #0073aa;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.club-logo {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #e0e0e0;
+}
+
+.style_btn_submit:hover {
+    background-color: #005177;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 115, 170, 0.3);
+}
+
+
+.style_btn_cancel{
+
+    position: relative;
+    top : 40vh;
+    height: 4vh;
+    width: 10vw;
+    background-color: #aa0000;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.style_btn_cancel:hover {
+    background-color: #770000;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 115, 170, 0.3);
+}
+
+.style_form_row{
+
+
+    width: 30vw;
+    height: 5vh;
+    display: flex;
+    flex-direction: row;
+    margin-top: 5px;
+    padding-left: 5vw;
+
+
+}
+
+label{
+    width: 10vw;
+    padding-right: 50px;
+    font-size: 1.5em
+}
+
+h4{
+align-self: center;
+font-size: 2em;
+
+}
+
+label{
+
+    width: 15vw;
+    padding-right: 10px;
+}

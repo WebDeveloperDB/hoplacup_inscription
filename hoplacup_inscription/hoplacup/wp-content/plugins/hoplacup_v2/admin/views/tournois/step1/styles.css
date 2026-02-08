@@ -1,0 +1,669 @@
+.wrap {
+    background: white;
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin: 0 20px;
+}
+
+/* Loading overlay */
+#loading-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 9999;
+}
+
+#loading-overlay > div {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+/* Sections */
+.form-table {
+    padding: var(--spacing-xl);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.form-table:last-child {
+    border-bottom: none;
+}
+
+.form-table h2, .form-table h3 {
+    color: var(--gray-dark);
+    margin-bottom: var(--spacing-lg);
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+.form-table h3 {
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+/* Conteneurs de dates */
+.date_container {
+    background: var(--gray-lighter);
+    padding: var(--spacing-xl);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--border-color);
+}
+
+#date-form {
+    display: flex;
+    align-items: end;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+}
+
+.date {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    flex: 1;
+    min-width: 250px;
+}
+
+.date label {
+    font-weight: 500;
+    color: var(--gray-dark);
+    font-size: 0.95rem;
+}
+
+.date_select {
+    padding: var(--spacing-md);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: var(--transition);
+    background: white;
+}
+
+.date_select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.date_select:hover {
+    border-color: var(--primary-hover);
+}
+
+/* Formulaire de points */
+.pointsForm {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+    background: var(--primary-ultra-light);
+    padding: var(--spacing-xl);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--primary-light);
+}
+
+.pointsForm .form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin: 0 var(--spacing-md) var(--spacing-lg) var(--spacing-md);
+    min-width: 200px;
+}
+
+.pointsForm label {
+    font-weight: 500;
+    color: var(--gray-dark);
+    text-align: center;
+}
+
+.small-text {
+    padding: var(--spacing-md);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 1.1rem;
+    text-align: center;
+    background: white;
+    transition: var(--transition);
+    font-weight: 600;
+}
+
+.small-text:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.small-text.win {
+    border-color: var(--success);
+    background: var(--success-light);
+}
+
+.small-text.draw {
+    border-color: var(--warning);
+    background: var(--warning-light);
+}
+
+.small-text.loss {
+    border-color: var(--danger);
+    background: var(--danger-light);
+}
+
+/* Boutons */
+.button {
+    padding: var(--spacing-md) var(--spacing-lg);
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    text-decoration: none;
+}
+
+.button-primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: var(--shadow);
+}
+
+.button-primary:hover {
+    background: var(--primary-hover);
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-1px);
+}
+
+.save-btn {
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-size: 1.1rem;
+    margin-top: var(--spacing-lg);
+}
+
+.time-btn {
+    background: var(--warning);
+    color: white;
+}
+
+.time-btn:hover {
+    background: var(--warning-hover);
+}
+
+/* Formulaire terrains */
+.add-poule-form {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+    margin-bottom: var(--spacing-xl);
+    padding: var(--spacing-lg);
+    background: var(--gray-lighter);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+}
+
+#terrain_id {
+    padding: var(--spacing-md);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    background: white;
+    min-width: 250px;
+}
+
+#terrain_id:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.add-poule-button {
+    white-space: nowrap;
+}
+
+.terrain-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    background: var(--gray-lighter);
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--border-color);
+    min-height: 120px;
+}
+
+/* Fair-Play */
+.fairplay_container {
+    background: var(--success-light);
+    padding: var(--spacing-xl);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--success);
+}
+
+.radio-group {
+    display: flex;
+    gap: var(--spacing-xl);
+    justify-content: center;
+    margin-top: var(--spacing-lg);
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-weight: 500;
+    cursor: pointer;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: white;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.radio-group label:hover {
+    border-color: var(--success);
+    background: var(--success-light);
+}
+
+.radio-group input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--success);
+}
+
+.radio-group label:has(input:checked) {
+    border-color: var(--success);
+    background: var(--success-light);
+    font-weight: 600;
+}
+
+/* Filtres */
+.filter-form {
+    display: flex;
+    gap: var(--spacing-lg);
+    flex-wrap: wrap;
+    padding: var(--spacing-lg);
+    background: var(--gray-lighter);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--border-color);
+    margin-bottom: var(--spacing-lg);
+}
+
+.filter-form label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    font-weight: 500;
+    color: var(--gray-dark);
+    min-width: 150px;
+}
+
+.filter-form select {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background: white;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.filter-form select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+/* ================= Drag & Drop Styles ================= */
+.drop-zone {
+    min-height: 150px;
+    background-color: var(--gray-lighter);
+    border: 2px dashed var(--border-color);
+    border-radius: var(--border-radius-lg);
+    padding: var(--spacing-md);
+    margin-top: var(--spacing-md);
+    transition: var(--transition);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    align-content: flex-start;
+}
+
+.drop-zone p {
+    color: var(--gray-medium);
+    text-align: center;
+    width: 100%;
+    margin: auto 0;
+    font-style: italic;
+}
+
+.drop-hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary-dark);
+    box-shadow: var(--glow-primary);
+}
+
+/* ================= Équipes ================= */
+.equipe {
+    background: var(--primary);
+    color: white;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-radius: var(--border-radius);
+    margin: var(--spacing-xs);
+    cursor: move;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    max-width: calc(100% - 10px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.equipe:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.equipe.dragging {
+    opacity: 0.7;
+    transform: scale(1.05);
+    box-shadow: var(--shadow-medium);
+}
+
+.team-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg);
+    background-color: var(--gray-lighter);
+    border-radius: var(--border-radius-lg);
+    border: 2px dashed var(--border-color);
+    min-height: 120px;
+    transition: var(--transition);
+}
+
+.team-list:empty::before {
+    content: "Aucune équipe disponible";
+    color: var(--gray-medium);
+    font-style: italic;
+    width: 100%;
+    text-align: center;
+    margin: auto 0;
+}
+
+.team-list-hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary);
+    box-shadow: var(--glow-primary);
+}
+
+/* Conteneur des équipes participantes */
+#equipes-participantes-container {
+        background-color: var(--gray-lighter);
+
+    border: 2px dashed var(--border-color);
+}
+
+#equipes-participantes-container.team-list-hover {
+    background-color: var(--success-light);
+    border-color: var(--success-dark);
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+
+.pagination button {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--border-color);
+    background: white;
+    color: var(--gray-dark);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.pagination button:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+}
+
+.pagination button.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container-wrap {
+        padding: var(--spacing-md);
+    }
+
+    .form-table {
+        padding: var(--spacing-lg);
+    }
+
+    #date-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .date {
+        min-width: auto;
+    }
+
+    .pointsForm {
+        flex-direction: column;
+    }
+    .pointsForm .form-group {
+        margin: 0 0 var(--spacing-lg) 0;
+    }
+
+    .filter-form {
+        flex-direction: column;
+    }
+
+    .filter-form label {
+        min-width: auto;
+    }
+
+    .radio-group {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-md);
+    }
+
+    .add-poule-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #terrain_id {
+        min-width: auto;
+    }
+}
+
+/* Durée match affichage */
+#duree-match-affiche {
+    color: var(--primary);
+    font-weight: 600;
+    background: var(--primary-light);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--border-radius);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.form-table {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* États de chargement */
+.team-list p, .terrain-container p {
+    color: var(--gray-medium);
+    text-align: center;
+    font-style: italic;
+    margin: auto;
+}
+
+
+/* ================ Checkbox classique stylisée ================ */
+.display-mode-switch-classic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--gray-lighter);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-lg);
+  max-width: 320px;
+  margin-top: var(--spacing-md);
+}
+
+.checkbox-classic-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Masquer la checkbox native */
+.checkbox-classic-label input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Carré extérieur */
+.checkbox-classic-label .checkbox-box {
+  width: 20px;
+  height: 20px;
+  background: white;
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  position: relative;
+  transition: border-color var(--transition), background var(--transition);
+  flex-shrink: 0;
+}
+
+/* Icone coche (check) – on prépare l’état non-coché à invisible */
+.checkbox-classic-label .checkbox-box::after {
+  content: "✔";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  font-size: 14px;
+  color: white;
+  transition: transform var(--transition);
+}
+
+/* Quand on coche : fond primaire + coche visible */
+.checkbox-classic-label input:checked + .checkbox-box {
+  background: var(--primary);
+  border-color: var(--primary-dark);
+}
+
+.checkbox-classic-label input:checked + .checkbox-box::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Focus sur la checkbox (aide accessibilité) */
+.checkbox-classic-label input:focus + .checkbox-box {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+/* Texte à côté de la case */
+.checkbox-classic-label .checkbox-text {
+  margin-left: var(--spacing-sm);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--gray-dark);
+}
+
+/* Tooltip si besoin */
+.checkbox-classic-label .tooltip {
+  position: relative;
+  display: inline-block;
+  margin-left: var(--spacing-sm);
+  font-size: 0.9rem;
+  color: var(--gray-medium);
+  cursor: help;
+}
+
+.checkbox-classic-label .tooltip .tooltip-text {
+  visibility: hidden;
+  width: 180px;
+  background-color: var(--gray-dark);
+  color: white;
+  text-align: left;
+  border-radius: var(--border-radius);
+  padding: var(--spacing-sm);
+  position: absolute;
+  z-index: 10;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity var(--transition);
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+
+.checkbox-classic-label .tooltip .tooltip-text::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 5px;
+  border-style: solid;
+  border-color: var(--gray-dark) transparent transparent transparent;
+}
+
+.checkbox-classic-label .tooltip:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Hover sur la boîte */
+.checkbox-classic-label:hover .checkbox-box {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-small);
+}
+
+/* Alignement vertical */
+.display-mode-switch-classic .checkbox-classic-label,
+.display-mode-switch-classic .checkbox-classic-label .checkbox-text,
+.display-mode-switch-classic .checkbox-classic-label .tooltip {
+  vertical-align: middle;
+}

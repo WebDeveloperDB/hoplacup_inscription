@@ -1,0 +1,1223 @@
+
+body {
+  background-color: var(--bg-light);
+}
+
+main h1, main h2, main h3, main h4, main h5, main h6 {
+  font-family: 'Poppins', sans-serif;
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+main h1 {
+  margin-bottom: 20px;
+  font-size: 3.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.15);
+  animation: fadeInDown 1s ease-out;
+}
+.container {
+  width: 92%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.page-title {
+  text-align: center;
+  padding: 2.5rem 0;
+  position: relative;
+  color: var(--primary-color);
+}
+
+.page-title:after {
+  content: '';
+  display: block;
+  width: 120px;
+  height: 5px;
+  background: var(--secondary-color);
+  margin: 18px auto 0;
+  border-radius: 3px;
+  animation: growWidth 1.5s ease-out;
+}
+
+/* 2. SECTION TOURNOIS - AMÉLIORÉ */
+section#tournois {
+  padding: 6rem 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url(https://www.wdtn.com/wp-content/uploads/sites/45/2021/05/swimming-pool-water-generic.jpg?w=1280);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+section#tournois::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(16, 31, 141, 0.25) 0%, rgba(0, 0, 0, 0.45) 100%);
+  z-index: 1;
+}
+
+section#tournois .container {
+  position: relative;
+  z-index: 2;
+  width: 95%;
+  max-width: 1400px;
+}
+
+/* 3. LISTE DES CATEGORIES – GRID LAYOUT AMÉLIORÉ */
+#categories-tournoi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  list-style: none;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 20px;
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 1.2s ease-out;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transform: translateZ(0);
+}
+
+#categories-tournoi li {
+  position: relative;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  opacity: 0;
+}
+
+#categories-tournoi a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.2rem 1.2rem;
+  text-decoration: none;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-light);
+  background: var(--gradient-blue);
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  height: 140px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  letter-spacing: 1px;
+}
+
+#categories-tournoi a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transition: all 0.6s ease;
+}
+
+#categories-tournoi a:hover {
+  transform: var(--card-hover-transform);
+  box-shadow: var(--card-hover-shadow);
+}
+
+#categories-tournoi a:hover::before {
+  left: 120%;
+}
+
+#categories-tournoi a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--secondary-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+#categories-tournoi a:hover::after {
+  transform: scaleX(1);
+}
+
+.tournoi-name {
+  position: relative;
+  z-index: 1;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* 4. MESSAGE "Aucun tournoi" - AMÉLIORÉ */
+.no-tournaments {
+  font-size: 1.8rem;
+  color: var(--text-light);
+  text-align: center;
+  width: 100%;
+  padding: 3rem;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* 5. SECTION SPONSORS - AMÉLIORÉ */
+@keyframes slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.sponsors-section {
+  padding: 4rem 0;
+  position: relative;
+  background: var(--bg-light);
+  overflow: hidden;
+}
+
+.sponsors-title {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  font-size: 2.2rem;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  position: relative;
+}
+
+.sponsors-title:after {
+  content: '';
+  display: block;
+  width: 100px;
+  height: 4px;
+  background: var(--secondary-color);
+  margin: 12px auto 0;
+  border-radius: 2px;
+  animation: growWidth 1.5s ease-out;
+}
+
+.logos {
+  overflow: hidden;
+  padding: 50px 0;
+  background: var(--bg-light);
+  white-space: nowrap;
+  position: relative;
+}
+
+.logos:before,
+.logos:after {
+  position: absolute;
+  top: 0;
+  width: 250px;
+  height: 100%;
+  content: "";
+  z-index: 2;
+}
+
+.logos:before {
+  left: 0;
+  background: linear-gradient(to left, rgba(255, 255, 255, 0), var(--bg-light));
+}
+
+.logos:after {
+  right: 0;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), var(--bg-light));
+}
+
+.logos:hover .logos-slide {
+  animation-play-state: paused;
+}
+
+.logos-slide {
+  display: inline-block;
+  animation: 30s slide infinite linear;
+}
+
+.logos-slide img {
+  height: 100px;
+  margin: 0 50px;
+  transition: transform 0.4s ease, filter 0.4s ease;
+  vertical-align: middle;
+}
+
+.logos-slide .background {
+  background-color: #000814;
+}
+
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 5px solid rgba(16, 31, 141, 0.25);
+  border-right-color: var(--primary-color);
+  border-radius: 50%;
+  display: inline-block;
+  animation: spin 1s infinite linear;
+}
+
+.water-ripple-loader {
+  position: relative;
+  width: 60px;
+  height: 60px;
+}
+
+.water-ripple-loader span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 3px solid var(--water-blue);
+  border-radius: 50%;
+  animation: rippleLoader 1.8s ease-out infinite;
+}
+
+.water-ripple-loader span:nth-child(2) {
+  animation-delay: 0.6s;
+}
+
+.water-ripple-loader span:nth-child(3) {
+  animation-delay: 1.2s;
+}
+
+@keyframes rippleLoader {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-placeholder {
+  text-align: center;
+  padding: 30px;
+  color: #666;
+  background: var(--bg-gray);
+  border-radius: 10px;
+  margin: 20px 0;
+  border: 1px dashed #ccc;
+  font-style: italic;
+}
+
+.no-data {
+  text-align: center;
+  padding: 30px;
+  color: #666;
+  font-style: italic;
+  background: var(--bg-gray);
+  border-radius: 10px;
+  margin: 20px 0;
+  border: 1px dashed #ccc;
+}
+
+/* 7. ANIMATIONS - AMÉLIORÉ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes growWidth {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100px;
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.water-ripple {
+  position: relative;
+}
+
+.water-ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translate(-50%, -50%) scale(0);
+  animation: ripple 2s infinite;
+}
+
+/* 8. MEDIA QUERIES - AMÉLIORÉ */
+@media (max-width: 1200px) {
+  main h1 { font-size: 3.2rem; }
+  #categories-tournoi { padding: 2rem; gap: 1.75rem; }
+}
+
+@media (max-width: 992px) {
+  main h1 { font-size: 2.8rem; }
+  section#tournois { min-height: 550px; padding: 5rem 0; }
+  #categories-tournoi { gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  #categories-tournoi a { font-size: 1.5rem; height: 130px; }
+  .logos-slide img { height: 80px; margin: 0 40px; }
+}
+
+@media (max-width: 768px) {
+  main h1 { font-size: 2.4rem; }
+  section#tournois { min-height: 500px; padding: 4rem 0; }
+  #categories-tournoi { padding: 1.75rem; gap: 1.25rem; }
+  #categories-tournoi a { font-size: 1.4rem; height: 120px; padding: 1.8rem 1rem; }
+  .logos-slide img { height: 70px; margin: 0 30px; }
+  .page-title:after { width: 80px; height: 4px; }
+  .sponsors-title { font-size: 1.8rem; }
+    .nav-card p{
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  main h1 { font-size: 2rem; }
+  section#tournois { min-height: 450px; padding: 3.5rem 0; }
+  #categories-tournoi { gap: 1rem; padding: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  #categories-tournoi a { padding: 1.5rem 1rem; font-size: 1.3rem; height: 110px; }
+  .logos-slide img {  margin: 0 25px; }
+  .page-title { padding: 2rem 0; }
+  .sponsors-section { padding: 3rem 0; }
+  .sponsors-title:after { width: 70px; height: 3px; }
+}
+
+@media (max-width: 400px) {
+  main h1 { font-size: 1.8rem; }
+  #categories-tournoi { grid-template-columns: 1fr; }
+  #categories-tournoi a { height: 90px; font-size: 1.2rem; }
+  .no-tournaments { font-size: 1.4rem; padding: 2rem; }
+}
+
+:root {  
+  /* Variables harmonisées pour le dashboard */
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-backdrop: blur(12px);
+  --radius-large: 20px;
+  --radius-medium: 12px;
+  --radius-small: 8px;
+  --shadow-large: 0 20px 30px rgba(0, 0, 0, 0.25);
+  --shadow-medium: 0 10px 20px rgba(0, 0, 0, 0.2);
+  --animation-timing: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 2.5rem;
+  --spacing-xxl: 3rem;
+}
+
+/* ===== BADGES & META INFORMATIONS ===== */
+.tournament-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+  margin-top: var(--spacing-xs);
+}
+
+.date-badge,
+.time-badge,
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  backdrop-filter: var(--glass-backdrop);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  transition: var(--animation-timing);
+}
+
+.date-badge:hover,
+.time-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-medium);
+}
+
+.date-badge .calendar-icon,
+.time-badge .clock-icon {
+  font-size: 1.1rem;
+}
+
+.status-badge {
+  text-transform: uppercase;
+  padding: 0.6rem 1.2rem;
+  font-weight: 700;
+}
+
+.status-badge.en-cours {
+  background: rgba(0, 200, 83, 0.2);
+  border-color: rgba(0, 200, 83, 0.4);
+  color: var(--success);
+}
+
+.status-badge.futur {
+  background: rgba(3, 155, 229, 0.2);
+  border-color: rgba(3, 155, 229, 0.4);
+  color: var(--water-blue);
+}
+
+.status-badge.termine {
+  background: rgba(244, 67, 54, 0.2);
+  border-color: rgba(244, 67, 54, 0.4);
+  color: var(--danger);
+}
+
+/* ===== SECTION DASHBOARD PRINCIPALE ===== */
+.dashboard-section {
+  padding: 6rem 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), 
+              url(https://www.wdtn.com/wp-content/uploads/sites/45/2021/05/swimming-pool-water-generic.jpg?w=1280);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.dashboard-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(16, 31, 141, 0.25) 0%, rgba(0, 0, 0, 0.45) 100%);
+  z-index: 1;
+}
+
+.dashboard-section .container {
+  position: relative;
+  z-index: 2;
+  width: 95%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ===== HEADER DASHBOARD ===== */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-xxl);
+  padding: var(--spacing-xl);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-backdrop);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  border-radius: var(--radius-large);
+  color: var(--text-light);
+  box-shadow: var(--shadow-large);
+  border: 1px solid var(--glass-border);
+  animation: fadeIn 1.2s ease-out;
+  transform: translateZ(0);
+}
+.tournament-header{
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
+  flex: 1;
+}
+
+.tournament-info
+{
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tournament-info h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: var(--spacing-xs);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-light);
+}
+
+.tournament-dates {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+/* ===== BOUTON RETOUR ===== */
+.back-button {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.4rem 1rem;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--text-light);
+  text-decoration: none;
+  border-radius: var(--radius-medium);
+  font-weight: 700;
+  font-size: 1rem;
+  transition: var(--animation-timing);
+  backdrop-filter: var(--glass-backdrop);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+}
+
+.back-button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform:  scale(1.020);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+}
+
+.back-arrow {
+  font-size: 1.3rem;
+  transition: var(--transition);
+}
+
+.back-button:hover .back-arrow {
+  transform: translateX(-5px);
+}
+
+/* ===== NAVIGATION GRID ===== */
+.dashboard-nav {
+  margin-bottom: var(--spacing-xxl);
+}
+
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: var(--spacing-lg);
+  list-style: none;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-xl);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-backdrop);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-large);
+  animation: fadeIn 1.2s ease-out;
+  border: 1px solid var(--glass-border);
+  transform: translateZ(0);
+}
+
+.nav-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.2rem 1.2rem;
+  text-decoration: none;
+  color: var(--text-light);
+  background: var(--gradient-blue);
+  text-align: center;
+  border-radius: var(--radius-medium);
+  box-shadow: var(--shadow-medium);
+  transition: var(--animation-timing);
+  position: relative;
+  overflow: hidden;
+  height: 160px;
+  border: 1px solid var(--glass-border);
+  letter-spacing: 1px;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.nav-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  left: -100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transition: left 0.6s ease;
+}
+
+.nav-card:hover::before {
+  left: 120%;
+}
+
+.nav-card:hover {
+  transform: var(--card-hover-transform);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.nav-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--secondary-color);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.nav-card:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-icon {
+  font-size: 3rem;
+  margin-bottom: var(--spacing-sm);
+  opacity: 0.9;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  transition: var(--transition);
+}
+
+.nav-card:hover .nav-icon {
+  transform: scale(1.1);
+}
+
+.nav-card h3 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-xs);
+  color: var(--text-light);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.nav-card p {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 1;
+  margin-bottom: 10px;
+}
+
+/* ===== SECTION PROGRAMME ===== */
+.schedule-section {
+  margin-bottom: var(--spacing-xxl);
+}
+
+.schedule-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--text-light);
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.schedule-title::after {
+  content: '';
+  display: block;
+  width: 120px;
+  height: 5px;
+  background: var(--secondary-color);
+  margin: 18px auto 0;
+  border-radius: 3px;
+  animation: growWidth 1.5s ease-out;
+}
+
+.schedule-container {
+  display: grid;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-xl);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-backdrop);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-large);
+  border: 1px solid var(--glass-border);
+  animation: fadeIn 1.2s ease-out;
+  transform: translateZ(0);
+}
+
+.schedule-container.few-days {
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.schedule-container.medium-days {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.schedule-container.many-days {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.day-card {
+  background: var(--gradient-blue);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-medium);
+  box-shadow: var(--shadow-medium);
+  transition: var(--animation-timing);
+  border: 1px solid var(--glass-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.day-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  left: -100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transition: left 0.6s ease;
+}
+
+.day-card:hover::before {
+  left: 120%;
+}
+
+.day-card:hover {
+  transform: var(--card-hover-transform);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.day-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--spacing-md);
+  gap: var(--spacing-sm);
+}
+
+.calendar-icon {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--text-light);
+  width: 55px;
+  height: 55px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.3rem;
+  backdrop-filter: var(--glass-backdrop);
+  border: 1px solid var(--glass-border);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.day-info h4 {
+  font-size: 1.4rem;
+  color: var(--text-light);
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.day-date {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.day-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--text-light);
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: var(--animation-timing);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: var(--glass-backdrop);
+  border: 1px solid var(--glass-border);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.day-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  left: -100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.day-button:hover::before {
+  left: 120%;
+}
+
+.day-button:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(1.05);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+.button-arrow {
+  transition: var(--transition);
+  font-size: 1.1rem;
+}
+
+.day-button:hover .button-arrow {
+  transform: translateX(5px);
+}
+
+/* ===== STATISTIQUES RAPIDES ===== */
+.quick-stats {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-backdrop);
+  -webkit-backdrop-filter: var(--glass-backdrop);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-large);
+  margin-top: var(--spacing-xxl);
+  box-shadow: var(--shadow-large);
+  border: 1px solid var(--glass-border);
+  animation: fadeIn 1.2s ease-out;
+  transform: translateZ(0);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.stat-card {
+  text-align: center;
+  padding: var(--spacing-lg) var(--spacing-md);
+  background: var(--gradient-blue);
+  border-radius: var(--radius-medium);
+  box-shadow: var(--shadow-medium);
+  border: 1px solid var(--glass-border);
+  transition: var(--animation-timing);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  left: -100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transition: left 0.6s ease;
+}
+
+.stat-card:hover::before {
+  left: 120%;
+}
+
+.stat-card:hover {
+  transform: var(--card-hover-transform);
+  box-shadow: var(--card-hover-shadow);
+}
+
+.stat-number {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: var(--spacing-xs);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.stat-label {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== MESSAGES D'ÉTAT ===== */
+.no-tournaments, 
+.no-data {
+  font-size: 1.8rem;
+  color: var(--text-light);
+  text-align: center;
+  width: 100%;
+  padding: var(--spacing-xxl);
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: var(--radius-medium);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: var(--shadow-medium);
+  backdrop-filter: var(--glass-backdrop);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== COMPOSANTS DE CHARGEMENT ===== */
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.spinner {
+  border: 4px solid rgba(255, 255, 255, 0.2);
+  border-top: 4px solid var(--water-blue);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+}
+
+/* ===== EFFET RIPPLE ===== */
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: scale(0);
+  animation: ripple 0.6s linear;
+  pointer-events: none;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes growWidth {
+  from { width: 0; }
+  to { width: 120px; }
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* ===== MEDIA QUERIES RESPONSIVES ===== */
+@media (max-width: 1200px) {
+  .nav-grid, 
+  .schedule-container { 
+    padding: var(--spacing-lg); 
+    gap: 1.75rem; 
+  }
+}
+
+@media (max-width: 992px) {
+  .dashboard-section { 
+    min-height: 80vh; 
+    padding: 5rem 0; 
+  }
+  
+  .nav-grid { 
+    gap: var(--spacing-md); 
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+  }
+  
+  .nav-card { 
+    height: 150px; 
+  }
+  
+  .schedule-container { 
+    gap: var(--spacing-md); 
+  }
+}
+
+@media (max-width: 768px) {
+
+  .back-button {
+    padding: 0.4rem 0.7rem;      /* avant : 1.2rem 2rem */
+    font-size: 0.9rem;         /* avant : 1.1rem */
+  }
+
+  .dashboard-section { 
+    min-height: 70vh; 
+    padding: 4rem 0; 
+  }
+  
+  .dashboard-header {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+  }
+  
+  .nav-grid, 
+  .schedule-container, 
+  .quick-stats { 
+    padding: 1.75rem; 
+    gap: 1.25rem; 
+  }
+  
+  .nav-card { 
+    height: 140px; 
+    padding: 1.8rem var(--spacing-sm); 
+  }
+  
+  .nav-card h3 { 
+    font-size: 1.4rem; 
+  }
+  
+  .schedule-container { 
+    grid-template-columns: 1fr; 
+  }
+  
+  .stats-grid { 
+    grid-template-columns: repeat(3, 1fr); 
+  }
+  
+  .tournament-dates { 
+    justify-content: center; 
+  }
+  
+  .date-badge { 
+    font-size: 0.9rem; 
+    padding: 0.6rem 1.2rem; 
+  }
+}
+
+@media (max-width: 576px) {
+  .dashboard-header{
+    padding: var(--spacing-xl) var(--spacing-xs);
+  }
+  .dashboard-section { 
+    padding: 3.5rem 0; 
+  }
+  
+  .nav-grid, 
+  .schedule-container, 
+  .quick-stats { 
+    gap: var(--spacing-sm); 
+    padding: var(--spacing-md); 
+    grid-template-columns: 1fr;
+  }
+  
+  .nav-card { 
+    padding: var(--spacing-md) var(--spacing-sm); 
+    height: 130px; 
+  }
+  
+  .nav-card h3 { 
+    font-size: 1.3rem; 
+  }
+  
+  .nav-icon { 
+    font-size: 2.5rem; 
+  }
+  
+  .day-card { 
+    padding: var(--spacing-md); 
+  }
+  
+  .stats-grid { 
+    grid-template-columns: 1fr; 
+    gap: var(--spacing-sm); 
+  }
+  
+  .back-button {
+    flex-direction: row;
+    padding: 0 0.8rem;    /* avant : 0.8rem 1.2rem */
+    font-size: 0.8rem;         /* bien plus lisible dans du tout petit */
+    letter-spacing: 0.8px;     /* garde la cohérence visuelle */
+  }
+}
+
+@media (max-width: 400px) {
+  .tournament-meta{
+    display: flex;
+    justify-content: center;
+  }
+
+  .nav-card { 
+    height: 110px; 
+  }
+  
+  .nav-card h3 { 
+    font-size: 1.2rem; 
+  }
+  
+  .day-button { 
+    font-size: 0.9rem; 
+    padding: 0.8rem 1.2rem; 
+  }
+}

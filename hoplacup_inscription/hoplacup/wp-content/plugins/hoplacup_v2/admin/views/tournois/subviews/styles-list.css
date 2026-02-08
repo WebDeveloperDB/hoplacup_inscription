@@ -1,0 +1,1122 @@
+/* === GÉNÉRAL === */
+.wrap2 {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing-xl);
+    min-height: 75vh;
+    border-radius: var(--border-radius-lg);
+    font-family: var(--font-family);
+}
+
+.wrap2 .header {
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+    border-bottom: 2px solid var(--border-color);
+    color: var(--gray-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* === TITRE PRINCIPAL === */
+.wp-heading-inline {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--gray-dark);
+    position: relative;
+    z-index: 1;
+}
+
+/* === BOUTONS D'ACTION - TAILLE RÉDUITE === */
+.page-title-action {
+    background: var(--primary) !important;
+    border: none !important;
+    color: white !important;
+    padding: var(--spacing-sm) var(--spacing-md) !important;
+    border-radius: var(--border-radius) !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    cursor: pointer !important;
+    transition: var(--transition) !important;
+    text-decoration: none !important;
+    display: inline-block !important;
+    margin-left: var(--spacing-sm) !important;
+    box-shadow: var(--shadow) !important;
+    min-width: 120px;
+    text-align: center;
+}
+
+.page-title-action:hover {
+    background: var(--primary-hover) !important;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-hover) !important;
+}
+
+.page-title-action:active {
+    transform: translateY(0);
+}
+
+/* === SÉPARATEUR === */
+.wp-header-end {
+    border: none;
+    height: 1px;
+    background: var(--border-color);
+    margin: var(--spacing-xl) 0;
+}
+
+/* === ACTIONS EN LOT === */
+.tablenav1 {
+    background: white;
+    padding: var(--spacing-lg);
+    border-radius: var(--border-radius-lg);
+    margin-bottom: var(--spacing-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-card);
+}
+
+.bulkactions select {
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--border-radius) !important;
+    padding: var(--spacing-sm) var(--spacing-md) !important;
+    background: white !important;
+    color: var(--gray-dark) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    margin-right: var(--spacing-md) !important;
+    min-width: 160px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.bulkactions select:hover {
+    border-color: var(--primary);
+}
+
+.bulkactions select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+.bulkactions .button {
+    background: var(--primary) !important;
+    border: 1px solid var(--primary) !important;
+    color: white !important;
+    padding: var(--spacing-sm) var(--spacing-md) !important;
+    border-radius: var(--border-radius) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: var(--transition) !important;
+    min-width: 80px;
+}
+
+.bulkactions .button:hover {
+    background: var(--primary-hover) !important;
+    border-color: var(--primary-hover) !important;
+    transform: translateY(-1px);
+}
+
+/* === TABLE - STYLES COMMUNS POUR TOURNOIS NORMAUX ET ARCHIVÉS === */
+.wp-list-table2,
+#archived-tournois-table {
+    background: white;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--border-radius-lg) !important;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    font-size: 14px;
+    width: 100%;
+    table-layout: fixed;
+}
+
+.wp-list-table2 thead th,
+#archived-tournois-table thead th {
+    text-align: center;
+    background: var(--gray-lighter) !important;
+    color: var(--gray-dark) !important;
+    font-weight: 700 !important;
+    padding: var(--spacing-lg) var(--spacing-md) !important;
+    border-bottom: 2px solid var(--border-color) !important;
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* === LARGEURS DE COLONNES POUR TOURNOIS NORMAUX === */
+.wp-list-table2 .column-cb {
+    width: 40px;
+}
+
+.wp-list-table2 th:nth-child(2) { /* ID */
+    width: 60px;
+}
+
+.wp-list-table2 th:nth-child(4) { /* Durée matchs */
+    width: 120px;
+}
+
+.wp-list-table2 th:nth-child(5) { /* Date début */
+    width: 130px;
+}
+
+.wp-list-table2 th:nth-child(6) { /* Date fin */
+    width: 130px;
+}
+
+.wp-list-table2 th:nth-child(7) { /* Statut */
+    width: 140px;
+}
+
+.wp-list-table2 th:nth-child(8) { /* Actions */
+    width: 200px;
+}
+
+/* === LARGEURS DE COLONNES POUR TOURNOIS ARCHIVÉS === */
+#archived-tournois-table th:nth-child(1) { /* ID */
+    width: 80px;
+}
+
+#archived-tournois-table th:nth-child(2) { /* Nom */
+    width: 40%;
+}
+
+#archived-tournois-table th:nth-child(3) { /* Date début */
+    width: 30%;
+}
+
+#archived-tournois-table th:nth-child(4) { /* Date fin */
+    width: 30%;
+}
+
+.wp-list-table2 tbody tr,
+#archived-tournois-table tbody tr {
+    transition: var(--transition);
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.wp-list-table2 tbody tr:hover,
+#archived-tournois-table tbody tr:hover {
+    background: var(--primary-ultra-light) !important;
+    transform: translateY(-1px);
+}
+
+.wp-list-table2 tbody tr:last-child,
+#archived-tournois-table tbody tr:last-child {
+    border-bottom: none !important;
+}
+
+.wp-list-table2 tbody td,
+#archived-tournois-table tbody td {
+    text-align: center;
+    padding: var(--spacing-md) !important;
+    color: var(--gray-dark);
+    vertical-align: middle;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* === COLONNE ACTIONS AMÉLIORÉE === */
+.wp-list-table2 tbody td:last-child {
+    white-space: nowrap;
+    padding-left: var(--spacing-sm) !important;
+    padding-right: var(--spacing-sm) !important;
+}
+
+.wp-list-table2 tbody td:last-child .action-links {
+    display: flex;
+    gap: var(--spacing-xs);
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.wp-list-table2 tbody td:last-child .action-separator {
+    color: var(--gray-light);
+    font-weight: 300;
+}
+
+/* === CHECKBOXES === */
+.check-column input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--border-color) !important;
+    border-radius: var(--spacing-xs) !important;
+    background: white !important;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+}
+
+.check-column input[type="checkbox"]:checked {
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
+}
+
+.check-column input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.check-column input[type="checkbox"]:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+/* === LIENS - STYLES COMMUNS === */
+.tournoi-link {
+    color: var(--primary) !important;
+    text-decoration: none !important;
+    font-weight: 600;
+    transition: var(--transition);
+    position: relative;
+}
+
+.tournoi-link:hover {
+    color: var(--primary-dark) !important;
+}
+
+.tournoi-link:hover::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--primary);
+    border-radius: 1px;
+}
+
+/* === LIENS D'ACTION === */
+.publish-link,
+.unpublish-link,
+.archive-link {
+    color: var(--primary) !important;
+    text-decoration: none !important;
+    font-size: 12px;
+    font-weight: 600;
+    transition: var(--transition);
+    padding: var(--spacing-xs);
+    border-radius: var(--spacing-xs);
+}
+
+.publish-link:hover,
+.unpublish-link:hover,
+.archive-link:hover {
+    background: var(--primary-light);
+    color: var(--primary-dark) !important;
+}
+
+.delete-link {
+    color: var(--danger) !important;
+    text-decoration: none !important;
+    font-size: 12px;
+    font-weight: 600;
+    transition: var(--transition);
+    padding: var(--spacing-xs);
+    border-radius: var(--spacing-xs);
+}
+
+.delete-link:hover {
+    background: var(--danger-light);
+    color: var(--danger-dark) !important;
+}
+
+/* === STATUTS === */
+.status-published {
+    color: var(--success) !important;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: var(--success-light);
+    border-radius: var(--border-radius);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-unpublished {
+    color: var(--warning-dark) !important;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: var(--warning-light);
+    border-radius: var(--border-radius);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-archived {
+    color: var(--gray-medium) !important;
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* === SECTION ARCHIVÉE === */
+#archived-tournois-container {
+    background: white;
+    padding: var(--spacing-xl);
+    border-radius: var(--border-radius-lg);
+    border: 1px solid var(--border-color);
+    margin-top: var(--spacing-xl);
+    box-shadow: var(--shadow-card);
+}
+
+#archived-tournois-container h2 {
+    color: var(--gray-dark);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+    padding-bottom: var(--spacing-md);
+}
+
+#archived-tournois-container h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: var(--primary);
+    border-radius: var(--border-radius);
+}
+
+/* Conteneur avec scroll horizontal pour les petits écrans */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Amélioration de la structure de base des tableaux */
+.wp-list-table2,
+#archived-tournois-table {
+    min-width: 800px; /* Largeur minimale pour éviter l'écrasement */
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* === RESPONSIVE AMÉLIORÉ === */
+
+/* === TABLETTES LARGES (1200px - 992px) === */
+@media (max-width: 1200px) {
+    .wrap2 {
+        max-width: 100%;
+        padding: var(--spacing-lg);
+    }
+    
+    .wp-list-table2,
+    #archived-tournois-table {
+        min-width: 750px;
+        font-size: 13px;
+    }
+    
+    .wp-list-table2 th:nth-child(4) { /* Durée matchs */
+        width: 100px;
+    }
+    
+    .wp-list-table2 th:nth-child(5) { /* Date début */
+        width: 115px;
+    }
+    
+    .wp-list-table2 th:nth-child(6) { /* Date fin */
+        width: 115px;
+    }
+    
+    .wp-list-table2 th:nth-child(7) { /* Statut */
+        width: 130px;
+    }
+    
+    .wp-list-table2 th:nth-child(8) { /* Actions */
+        width: 180px;
+    }
+}
+
+/* === TABLETTES (992px - 768px) === */
+@media (max-width: 992px) {
+    .wrap2 {
+        padding: var(--spacing-md);
+    }
+    
+    .wrap2 .header {
+        flex-direction: column;
+        gap: var(--spacing-md);
+        text-align: center;
+        align-items: stretch;
+        padding: var(--spacing-lg);
+    }
+    
+    .wp-heading-inline {
+        font-size: 2rem;
+        margin-bottom: var(--spacing-sm);
+    }
+    
+    /* Boutons en grille responsive */
+    .wrap2 .header > div {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-sm);
+        justify-items: stretch;
+    }
+    
+    .page-title-action {
+        width: 100%;
+        text-align: center;
+        justify-self: stretch;
+        min-width: auto;
+        max-width: none;
+    }
+    
+    /* Masquer la colonne durée matchs sur tablette */
+    .wp-list-table2 th:nth-child(4),
+    .wp-list-table2 td:nth-child(4) { /* Durée matchs */
+        display: none;
+    }
+    
+    .wp-list-table2 {
+        min-width: 650px;
+    }
+    
+    .wp-list-table2 th:nth-child(5),
+    .wp-list-table2 th:nth-child(6) { /* Dates */
+        width: 110px;
+    }
+    
+    .wp-list-table2 th:nth-child(7) { /* Statut */
+        width: 120px;
+    }
+    
+    .wp-list-table2 th:nth-child(8) { /* Actions */
+        width: 160px;
+    }
+    
+    /* Ajustements pour les tournois archivés */
+    #archived-tournois-table th:nth-child(3),
+    #archived-tournois-table th:nth-child(4) { /* Dates */
+        width: 28%;
+    }
+    
+    /* Actions en lot plus compactes */
+    .tablenav1 {
+        padding: var(--spacing-md);
+    }
+    
+    .bulkactions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+        align-items: center;
+    }
+    
+    .bulkactions select {
+        min-width: 180px !important;
+        flex: 1;
+    }
+    
+    .bulkactions .button {
+        min-width: 100px;
+        flex-shrink: 0;
+    }
+}
+
+/* === MOBILES LARGES (768px - 480px) === */
+@media (max-width: 768px) {
+    .wrap2 {
+        padding: var(--spacing-sm);
+        margin: var(--spacing-xs);
+        min-height: 60vh;
+        border-radius: var(--border-radius);
+    }
+    
+    .wrap2 .header {
+        padding: var(--spacing-md);
+        margin-bottom: var(--spacing-lg);
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+    
+    .wp-heading-inline {
+        font-size: 1.8rem;
+        text-align: center;
+    }
+    
+    /* Boutons en colonne sur mobile */
+    .wrap2 .header > div {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-sm);
+        align-items: stretch;
+    }
+    
+    .page-title-action {
+        font-size: 13px !important;
+        padding: var(--spacing-sm) var(--spacing-md) !important;
+        min-width: auto;
+        margin: 0 !important;
+        width: 100%;
+    }
+    
+    /* MASQUER les actions en lot sur mobile */
+    .tablenav1 {
+        display: none;
+    }
+    
+    /* Tables en format carte */
+    .wp-list-table2 {
+        min-width: auto;
+        display: block;
+        border: none;
+        box-shadow: none;
+        font-size: 13px;
+        border-radius: 0 !important;
+        background: transparent;
+    }
+    
+    .wp-list-table2 thead {
+        display: none;
+    }
+    
+    .wp-list-table2 tbody {
+        display: block;
+    }
+    
+    .wp-list-table2 tbody tr {
+        display: block;
+        background: white !important;
+        border: 1px solid var(--border-color) !important;
+        border-radius: var(--border-radius-lg) !important;
+        margin-bottom: var(--spacing-md);
+        padding: var(--spacing-lg);
+        box-shadow: var(--shadow-card);
+        position: relative;
+        transition: var(--transition);
+    }
+    
+    .wp-list-table2 tbody tr:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+        background: white !important;
+    }
+    
+    .wp-list-table2 tbody td {
+        display: block;
+        text-align: left !important;
+        padding: var(--spacing-sm) 0 !important;
+        border: none !important;
+        position: relative;
+        padding-left: 130px !important;
+        min-height: 20px;
+        line-height: 1.4;
+        color: var(--gray-dark) !important;
+        background: transparent !important;
+    }
+    
+    /* Labels améliorés pour mobile */
+    .wp-list-table2 tbody td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-weight: 700;
+        color: var(--gray-medium) !important;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        width: 120px;
+        line-height: 1.4;
+        padding-top: var(--spacing-sm);
+    }
+    
+    /* Masquer checkbox sur mobile */
+    .wp-list-table2 .column-cb,
+    .wp-list-table2 th:nth-child(1),
+    .wp-list-table2 td:nth-child(1) {
+        display: none;
+    }
+    
+    /* ID en badge */
+    .wp-list-table2 tbody td:nth-child(2) {
+        position: absolute;
+        top: var(--spacing-md);
+        right: var(--spacing-md);
+        background: var(--primary) !important;
+        color: white !important;
+        padding: var(--spacing-xs) var(--spacing-sm);
+        border-radius: var(--border-radius);
+        font-size: 11px;
+        font-weight: 700;
+        padding-left: 0 !important;
+        min-height: auto;
+        line-height: 1.2;
+    }
+    
+    .wp-list-table2 tbody td:nth-child(2):before {
+        content: '#';
+        position: static;
+        transform: none;
+        margin-right: 2px;
+        padding: 0;
+        width: auto;
+        font-size: 11px;
+        color: white !important;
+    }
+    
+    /* Nom du tournoi en titre */
+    .wp-list-table2 tbody td:nth-child(3) {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--primary) !important;
+        margin-bottom: var(--spacing-md);
+        padding-left: 0 !important;
+        padding-right: 70px !important;
+        border-bottom: 1px solid var(--border-color) !important;
+        padding-bottom: var(--spacing-sm) !important;
+    }
+    
+    .wp-list-table2 tbody td:nth-child(3):before{
+        display: none;
+    }
+    
+    .wp-list-table2 tbody td:nth-child(3) .tournoi-link {
+        color: var(--primary) !important;
+    }
+    
+    /* Masquer colonnes moins importantes */
+    .wp-list-table2 th:nth-child(5),
+    .wp-list-table2 td:nth-child(5) { /* Durée matchs */
+        display: none;
+    }
+    
+    .wp-list-table2 tbody td:nth-child(7):before {
+        content: 'Date fin:';
+    }
+    
+    /* Statut avec meilleur espacement */
+    .wp-list-table2 tbody td:nth-child(8) {
+        margin: var(--spacing-xs) 0;
+        padding-left: 0 !important;
+    }
+    
+    .wp-list-table2 tbody td:nth-child(8):before {
+        content: 'Statut:';
+        color: var(--gray-medium) !important;
+    }
+    
+    /* Actions améliorées */
+    .wp-list-table2 tbody td:nth-child(9) {
+        padding-left: 0 !important;
+        border-top: 2px solid var(--border-color) !important;
+        padding-top: var(--spacing-md) !important;
+    }
+    
+    .wp-list-table2 tbody td:nth-child(9):before {
+        display: none;
+    }
+    
+    .wp-list-table2 tbody td:nth-child(9) .action-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+        justify-content: flex-start;
+    }
+    
+    .wp-list-table2 tbody td:nth-child(9) .action-links a {
+        background: var(--primary-light) !important;
+        color: var(--primary-dark) !important;
+        padding: var(--spacing-sm) var(--spacing-md);
+        border-radius: var(--border-radius);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+        transition: var(--transition);
+        flex: 1;
+        text-align: center;
+        min-width: 80px;
+    }
+    
+    .wp-list-table2 tbody td:nth-child(9) .action-links a:hover {
+        background: var(--primary) !important;
+        color: white !important;
+        transform: translateY(-1px);
+    }
+    
+    .wp-list-table2 tbody td:nth-child(9) .delete-link {
+        background: var(--danger-light) !important;
+        color: var(--danger-dark) !important;
+    }
+    
+    .wp-list-table2 tbody td:nth-child(9) .delete-link:hover {
+        background: var(--danger) !important;
+        color: white !important;
+    }
+    
+    .wp-list-table2 tbody td:last-child .action-separator {
+        display: none;
+    }
+    
+    /* Table archivée - format carte */
+    #archived-tournois-table {
+        min-width: auto;
+        display: block;
+        border: none;
+        box-shadow: none;
+        font-size: 13px;
+        background: transparent;
+    }
+    
+    #archived-tournois-table thead {
+        display: none;
+    }
+    
+    #archived-tournois-table tbody {
+        display: block;
+    }
+    
+    #archived-tournois-table tbody tr {
+        display: block;
+        background: white !important;
+        border: 1px solid var(--border-color) !important;
+        border-radius: var(--border-radius-lg) !important;
+        margin-bottom: var(--spacing-md);
+        padding: var(--spacing-lg);
+        box-shadow: var(--shadow-card);
+        position: relative;
+        transition: var(--transition);
+    }
+    
+    #archived-tournois-table tbody tr:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+        background: white !important;
+    }
+    
+    #archived-tournois-table tbody td {
+        display: block;
+        text-align: left !important;
+        padding: var(--spacing-sm) 0 !important;
+        border: none !important;
+        position: relative;
+        padding-left: 130px !important;
+        min-height: 20px;
+        line-height: 1.4;
+        color: var(--gray-dark) !important;
+        background: transparent !important;
+    }
+    
+    #archived-tournois-table tbody td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-weight: 700;
+        color: var(--gray-medium) !important;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        width: 120px;
+        line-height: 1.4;
+        padding-top: var(--spacing-sm);
+    }
+    
+    /* ID en badge pour table archivée */
+    #archived-tournois-table tbody td:nth-child(1) {
+        position: absolute;
+        top: var(--spacing-md);
+        right: var(--spacing-md);
+        background: var(--primary) !important;
+        color: white !important;
+        padding: var(--spacing-xs) var(--spacing-sm);
+        border-radius: var(--border-radius);
+        font-size: 11px;
+        font-weight: 700;
+        padding-left: 0 !important;
+        min-height: auto;
+        line-height: 1.2;
+    }
+    
+    #archived-tournois-table tbody td:nth-child(1):before {
+        content: '#';
+        position: static;
+        transform: none;
+        margin-right: 2px;
+        padding: 0;
+        width: auto;
+        font-size: 11px;
+        color: white !important;
+    }
+    
+    /* Nom du tournoi archivé */
+    #archived-tournois-table tbody td:nth-child(2) {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--gray-dark) !important;
+        margin-bottom: var(--spacing-md);
+        padding-left: 0 !important;
+        padding-right: 70px !important;
+        border-bottom: 1px solid var(--border-color) !important;
+        padding-bottom: var(--spacing-sm) !important;
+    }
+    
+    #archived-tournois-table tbody td:nth-child(2):before {
+        display: none;
+    }
+    
+    /* Labels pour dates archivées */
+    #archived-tournois-table tbody td:nth-child(3):before {
+        display: block;
+        content: 'Date début:';
+    }
+    
+    #archived-tournois-table tbody td:nth-child(4):before {
+        content: 'Date fin:';
+    }
+    
+    /* Container archivé */
+    #archived-tournois-container {
+        padding: var(--spacing-lg);
+        margin-top: var(--spacing-lg);
+        background: white !important;
+        border: 1px solid var(--border-color) !important;
+    }
+    
+    #archived-tournois-container h2 {
+        font-size: 1.4rem;
+        margin-bottom: var(--spacing-lg);
+        text-align: center;
+        color: var(--gray-dark) !important;
+    }
+}
+
+/* === PETITS MOBILES (480px et moins) === */
+@media (max-width: 480px) {
+    .wrap2 {
+        padding: var(--spacing-xs);
+        margin: 0;
+        border-radius: 0;
+        min-height: 70vh;
+    }
+    
+    .wrap2 .header {
+        padding: var(--spacing-md);
+        margin-bottom: var(--spacing-md);
+    }
+    
+    .wp-heading-inline {
+        font-size: 1.6rem;
+        line-height: 1.2;
+    }
+    
+    .page-title-action {
+        font-size: 12px !important;
+        padding: var(--spacing-sm) !important;
+        min-height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Cartes plus compactes */
+    .wp-list-table2 tbody tr,
+    #archived-tournois-table tbody tr {
+        padding: var(--spacing-md);
+        margin-bottom: var(--spacing-sm);
+    }
+    
+    .wp-list-table2 tbody td,
+    #archived-tournois-table tbody td {
+        padding: var(--spacing-xs) 0 !important;
+        padding-left: 110px !important;
+        font-size: 13px;
+    }
+    
+    .wp-list-table2 tbody td:before,
+    #archived-tournois-table tbody td:before {
+        font-size: 11px;
+        width: 100px;
+        padding-top: var(--spacing-xs);
+    }
+    
+    /* Titres plus compacts */
+    .wp-list-table2 tbody td:nth-child(3),
+    #archived-tournois-table tbody td:nth-child(2) {
+        font-size: 15px;
+        margin-bottom: var(--spacing-sm);
+        padding-bottom: var(--spacing-xs) !important;
+        padding-right: 60px !important;
+    }
+    
+    /* Badges ID plus petits */
+    .wp-list-table2 tbody td:nth-child(2),
+    #archived-tournois-table tbody td:nth-child(1) {
+        font-size: 10px;
+        padding: 2px 6px;
+        top: var(--spacing-sm);
+        right: var(--spacing-sm);
+    }
+    
+    .wp-list-table2 tbody td:nth-child(2):before,
+    #archived-tournois-table tbody td:nth-child(1):before {
+        font-size: 10px;
+    }
+    
+    /* Statuts plus compacts */
+    .status-published,
+    .status-unpublished {
+        font-size: 9px !important;
+        padding: 2px 6px !important;
+        letter-spacing: 0.3px;
+                margin-left: 110px !important;
+    }
+    
+    /* Actions plus compactes */
+    .wp-list-table2 tbody td:nth-child(8) .action-links a {
+        font-size: 12px;
+        padding: var(--spacing-xs) var(--spacing-sm);
+        min-width: 70px;
+    }
+    
+    /* Espacement des sections */
+    .wp-list-table2 tbody td:nth-child(7) {
+        margin: var(--spacing-sm) 0;
+    }
+    
+    .wp-list-table2 tbody td:nth-child(8) {
+        margin-top: var(--spacing-md);
+    }
+    
+    /* Container archivé plus compact */
+    #archived-tournois-container {
+        padding: var(--spacing-md);
+        margin-top: var(--spacing-md);
+    }
+    
+    #archived-tournois-container h2 {
+        font-size: 1.3rem;
+        margin-bottom: var(--spacing-md);
+    }
+}
+
+/* === TRÈS PETITS ÉCRANS (360px et moins) === */
+@media (max-width: 360px) {
+    .wp-heading-inline {
+        font-size: 1.4rem;
+    }
+    
+    .page-title-action {
+        font-size: 11px !important;
+        padding: 6px 8px !important;
+        min-height: 36px;
+    }
+    
+    .wp-list-table2 tbody td,
+    #archived-tournois-table tbody td {
+        padding-left: 90px !important;
+        font-size: 12px;
+    }
+    
+    .wp-list-table2 tbody td:before,
+    #archived-tournois-table tbody td:before {
+        font-size: 10px;
+        width: 80px;
+        line-height: 1.3;
+    }
+    
+    .wp-list-table2 tbody td:nth-child(3),
+    #archived-tournois-table tbody td:nth-child(2) {
+        font-size: 14px;
+        padding-right: 50px !important;
+    }
+    
+    .wp-list-table2 tbody td:nth-child(8) .action-links {
+        flex-direction: column;
+        gap: var(--spacing-xs);
+    }
+    
+    .wp-list-table2 tbody td:nth-child(8) .action-links a {
+        min-width: auto;
+        width: 100%;
+    }
+}
+
+/* === AMÉLIORATIONS GÉNÉRALES RESPONSIVE === */
+@media (max-width: 768px) {
+    /* Améliorer la lisibilité des liens */
+    .tournoi-link {
+        display: block;
+        line-height: 1.3;
+        word-break: break-word;
+        hyphens: auto;
+        color: var(--primary) !important;
+    }
+    
+    /* Meilleure gestion des longs noms */
+    .wp-list-table2 tbody td:nth-child(3) .tournoi-link,
+    #archived-tournois-table tbody td:nth-child(2) .tournoi-link {
+        overflow-wrap: break-word;
+        word-wrap: break-word;
+    }
+    
+    /* Scroll plus fluide */
+    .table-wrapper {
+        -webkit-overflow-scrolling: touch;
+        scroll-behavior: smooth;
+    }
+    
+    /* Focus amélioré pour l'accessibilité mobile */
+    .page-title-action:focus,
+    .tournoi-link:focus {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+    }
+}
+
+/* === OPTIMISATIONS TACTILES === */
+@media (hover: none) and (pointer: coarse) {
+    /* Augmenter les zones tactiles */
+    .page-title-action,
+    .tournoi-link,
+    .publish-link,
+    .unpublish-link,
+    .archive-link,
+    .delete-link,
+    .unarchive-link {
+        min-height: 44px;
+        min-width: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Retirer les effets hover sur tactile */
+    .wp-list-table2 tbody tr:hover,
+    #archived-tournois-table tbody tr:hover {
+        transform: none;
+        background: white !important;
+    }
+    
+    /* Focus visible sur tactile */
+    .wp-list-table2 tbody tr:focus-within,
+    #archived-tournois-table tbody tr:focus-within {
+        outline: 2px solid var(--primary);
+        outline-offset: 2px;
+    }
+}

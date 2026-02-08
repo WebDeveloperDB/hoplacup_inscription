@@ -1,0 +1,9 @@
+.idea/*
+.vscode/
+*debug.log
+/hoplacup/wp-content/debug.log
+/hoplacup/.htaccess
+# macOS
+**/.DS_Store
+uploads/
+.env

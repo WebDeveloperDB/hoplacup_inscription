@@ -1,0 +1,593 @@
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-hover: #1e40af;
+    --primary-light: #dbeafe;
+    --primary-ultra-light: #f5f9ff;
+
+    --success: #38b000;
+    --success-dark: #2d9900;
+    --success-light: #e6f7e6;
+
+    --danger: #ff5a5f;
+    --danger-dark: #e5484d;
+    --danger-light: #ffebec;
+
+    --warning: #ffbe0b;
+    --warning-dark: #e6a800;
+    --warning-hover: #e6a800;
+    --warning-light: #fff8e6;
+    --warning-ultra-light: #fffdf5;
+
+    --gray-dark: #333;
+    --gray: #6e7c87;
+    --gray-medium: #a1a9b3;
+    --gray-light: #f2f4f6;
+    --gray-lighter: #fafbfc;
+
+    --border-color: #e1e5eb;
+    --border-radius: 8px;
+    --border-radius-lg: 12px;
+
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+    --transition: all 0.25s ease-in-out;
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans,
+                    Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* Nouvelles couleurs pour les titres - plus professionnelles */
+    --config-primary: #1e40af;      /* Bleu profond et élégant */
+    --config-gradient: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+    
+    --management-primary: #0f766e;   /* Vert émeraude profond */
+    --management-gradient: linear-gradient(135deg, #0f766e 0%, #059669 100%);
+
+    --glow-primary: 0 0 20px rgba(37, 99, 235, 0.3);
+    --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.1);
+    --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+#wpbody-content{
+  padding: 0 !important;
+}
+#wpcontent{
+  padding: 0 !important;
+}
+
+#wpfooter {
+  display: none !important;
+}
+
+/* Reset & Base styles */
+body.wp-admin {
+font-family: var(--font-family);
+color: var(--gray-dark);
+line-height: 1.5;
+}
+
+
+/*===============================================
+  Styles du composant "navbar-etapes"
+===============================================*/
+/* Conteneur global */
+.navbar-etapes {
+  padding: var(--spacing-lg);
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-family);
+}
+
+/* Container principal */
+.navbar-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  margin: 0;
+  padding: 0;
+}
+
+/*-------------------------------------------------
+  RANGÉE DES TITRES + BOUTON INFO
+-------------------------------------------------*/
+.titles-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+/* Style commun aux titres */
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--border-radius);
+  color: white;
+  flex: 1;           /* Occupe 50% de la largeur si deux titres sont côte à côte */
+  min-width: 140px;  /* Largeur minimale avant contraction */
+  position: relative;
+  overflow: hidden;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.1;
+  background: linear-gradient(45deg, transparent 30%, white 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.section-title:hover::before {
+  transform: translateX(100%);
+}
+
+.section-title i {
+  margin-right: var(--spacing-sm);
+}
+
+.section-title.config-section {
+  background: var(--config-gradient);
+  box-shadow: 0 4px 12px rgba(30, 64, 175, 0.2);
+}
+
+.section-title.management-section {
+  background: var(--management-gradient);
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
+}
+
+.section-progress {
+  margin-left: var(--spacing-sm);
+  font-size: 11px;
+  opacity: 0.9;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 2px 8px;
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+}
+
+/* Conteneur "Info" (@droite des titres) */
+.info-header {
+  flex: none; /* Ne prend pas de place “centrale” */
+  position: absolute;
+  right: 0;
+}
+
+.info-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--gray-dark);
+  font-weight: 500;
+  font-size: 16px;
+  background-color: white;
+  border: 1px solid var(--border-color);
+  padding: var(--spacing-sm);
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+  height: 40px;
+  width: 40px; /* Carré pour n’afficher que l’icône */
+  box-sizing: border-box;
+}
+
+.info-button i {
+  font-size: 18px;
+  color: var(--gray-medium);
+}
+
+.info-button:hover {
+  background-color: var(--primary-ultra-light);
+  border-color: var(--primary-light);
+  color: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-hover);
+}
+
+.info-button:hover i {
+  color: var(--primary-hover);
+}
+
+/*-------------------------------------------------
+  RANGÉE DES LIENS – CONTENEUR PRINCIPAL
+-------------------------------------------------*/
+.all-steps-container {
+  display: flex;
+  align-items: stretch;
+}
+
+/* Wrapper pour aligner les deux colonnes (Config / Gestion) */
+.steps-groups {
+  display: flex;
+  gap: var(--spacing-lg);
+  width: 100%;
+  align-items: stretch;
+}
+
+/*-------------------------------------------------
+  GROUPE "CONFIGURATION"
+  - Occupe 50% de .steps-groups
+  - 3 boutons à parts égales dans cette zone
+-------------------------------------------------*/
+.config-steps-group {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-md);
+  flex: 1;       /* 50 de la largeur de .steps-groups */
+  align-items: stretch;
+}
+
+.config-steps-group .step-item {
+  flex: 1;       /* Chacun des 3 boutons fait 1/3 de la colonne */
+  min-width: 0;  /* Permet de shrinker si nécessaire */
+}
+
+.config-steps-group .step-item a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--config-primary);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+  font-weight: 500;
+  font-size: 14px;
+  background-color: var(--primary-ultra-light);
+  border: 1px solid var(--primary-light);
+  height: 40px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.config-steps-group .step-item a i {
+  margin-right: var(--spacing-sm);
+  font-size: 16px;
+  color: var(--config-primary);
+  transition: var(--transition);
+}
+
+/* Hover pour les boutons de configuration */
+.config-steps-group .step-item a:hover {
+  background-color: var(--primary-light);
+  border-color: var(--config-primary);
+  color: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-hover);
+}
+
+.config-steps-group .step-item a:hover i {
+  color: var(--primary-dark);
+}
+
+/* ÉTAPE ACTIVE - Configuration */
+.config-steps-group .step-item.active a {
+  background: var(--config-gradient);
+  color: white;
+  border-color: var(--config-primary);
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(30, 64, 175, 0.3);
+}
+
+.config-steps-group .step-item.active a i {
+  color: white;
+}
+
+/* ÉTAPE COMPLÉTÉE - Configuration */
+.config-steps-group .step-item.completed a {
+  background: var(--success-light);
+  color: var(--success-dark);
+  border-color: var(--success-dark);
+}
+
+.config-steps-group .step-item.completed a i {
+  color: var(--success-dark);
+}
+
+.config-steps-group .step-item.completed a::after {
+  content: "✓";
+  margin-left: var(--spacing-sm);
+  font-weight: bold;
+}
+
+/*-------------------------------------------------
+  GROUPE "GESTION"
+  - Occupe 50% de .steps-groups
+  - 2 boutons à parts égales dans cette zone
+-------------------------------------------------*/
+.management-steps-group {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-md);
+  flex: 1;       /* 50% de la largeur de .steps-groups */
+  align-items: stretch;
+}
+
+.management-steps-group .step-item {
+  flex: 1;       /* Chacun des 2 boutons fait 1/2 de la colonne */
+  min-width: 0;  /* Permet de shrinker si nécessaire */
+}
+
+.management-steps-group .step-item a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--management-primary);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+  font-weight: 500;
+  font-size: 14px;
+  background-color: #f0fdfa;
+  border: 1px solid #a7f3d0;
+  height: 40px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.management-steps-group .step-item a i {
+  margin-right: var(--spacing-sm);
+  font-size: 16px;
+  color: var(--management-primary);
+  transition: var(--transition);
+}
+
+/* Hover pour les boutons de gestion */
+.management-steps-group .step-item a:hover {
+  background-color: #ccfbf1;
+  border-color: var(--management-primary);
+  color: #047857;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-hover);
+}
+
+.management-steps-group .step-item a:hover i {
+  color: #047857;
+}
+
+/* ÉTAPE ACTIVE - Gestion */
+.management-steps-group .step-item.active a {
+  background: var(--management-gradient);
+  color: white;
+  border-color: var(--management-primary);
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.3);
+}
+
+.management-steps-group .step-item.active a i {
+  color: white;
+}
+
+/* ÉTAPE COMPLÉTÉE - Gestion */
+.management-steps-group .step-item.completed a {
+  background: var(--success-light);
+  color: var(--success-dark);
+  border-color: var(--success-dark);
+}
+
+.management-steps-group .step-item.completed a i {
+  color: var(--success-dark);
+}
+
+.management-steps-group .step-item.completed a::after {
+  content: "✓";
+  margin-left: var(--spacing-sm);
+  font-weight: bold;
+}
+
+/*-------------------------------------------------
+  Étapes individuelles communes
+-------------------------------------------------*/
+.step-item {
+  position: relative;
+}
+
+/* Badge pour étape courante */
+.step-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: var(--success-dark);
+  color: white;
+  font-size: 9px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 10px;
+  border: 2px solid white;
+  z-index: 10;
+}
+
+/*-------------------------------------------------
+  Responsive
+-------------------------------------------------*/
+@media (max-width: 1024px) {
+  .steps-groups {
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+  .config-steps-group,
+  .management-steps-group {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .config-steps-group .step-item,
+  .management-steps-group .step-item {
+    flex: 1 1 calc(50% - var(--spacing-md));
+    max-width: calc(50% - var(--spacing-md));
+  }
+}
+
+/* Tablettes et petits écrans */
+@media (max-width: 768px) {
+  .titles-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+  .info-header {
+    position: static;
+    align-self: flex-end;
+    margin-top: var(--spacing-sm);
+  }
+  .all-steps-container {
+    flex-direction: column;
+    gap: var(--spacing-lg);
+  }
+  .config-steps-group,
+  .management-steps-group {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+  .config-steps-group .step-item,
+  .management-steps-group .step-item {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+  .section-title {
+    width: 100%;
+    min-width: auto;
+  }
+  .section-progress {
+    margin-left: auto;
+  }
+}
+
+
+/* Mobiles larges (paysages) */
+@media (max-width: 576px) {
+  .config-steps-group .step-item a,
+  .management-steps-group .step-item a,
+  .info-button {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: 13px;
+    height: 36px;
+  }
+  .step-item {
+    margin-bottom: var(--spacing-sm);
+  }
+  .section-title {
+    font-size: 12px;
+    padding: var(--spacing-sm) var(--spacing-md);
+  }
+}
+
+/* Mobiles compacts */
+@media (max-width: 480px) {
+  .navbar-etapes {
+    padding: var(--spacing-md);
+  }
+  .config-steps-group .step-item a,
+  .management-steps-group .step-item a,
+  .info-button {
+    font-size: 12px;
+    height: 32px;
+  }
+  .info-button {
+    width: 36px;
+    height: 36px;
+  }
+  .titles-row {
+    gap: var(--spacing-xs);
+  }
+  .section-title {
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+}
+
+/* Très petits écrans */
+@media (max-width: 360px) {
+  .section-title {
+    font-size: 11px;
+  }
+  .config-steps-group .step-item a,
+  .management-steps-group .step-item a {
+    padding: var(--spacing-xs);
+    font-size: 11px;
+  }
+  .step-item .step-badge {
+    top: -6px;
+    right: -6px;
+    font-size: 8px;
+    padding: 1px 4px;
+  }
+}
+
+/*===============================================
+  STYLES POUR LE TITRE DU TOURNOI
+===============================================*/
+.titre {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0 0 var(--spacing-lg) 0;
+  position: relative;
+}
+
+.titre-content {
+  flex: 1;
+}
+
+.titre h1 {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  font-size: 32px;
+  color: var(--gray-dark);
+  font-weight: 600;
+  line-height: 1.2;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.titre h1 .nom-tournoi {
+  color: transparent;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--management-primary) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(37, 99, 235, 0.1);
+  position: relative;
+}
+
+.titre h1 .nom-tournoi::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--management-primary) 100%);
+  border-radius: 1px;
+  opacity: 0.6;
+}
+
+.left-side-nav {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+}

@@ -1,0 +1,419 @@
+/* STYLES POUR LA PAGE ÉQUIPES */
+
+.wp-list-table {
+    display: none;
+}
+
+
+.wrap {
+   
+    padding: 20px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 28px;
+    color: #23282d;
+    margin: 0 0 5px 0;
+}
+
+.page-header p {
+    color: #666;
+    margin: 0;
+    font-size: 14px;
+}
+
+.btn-ajouter {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-ajouter:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+    color: white;
+}
+
+.wrap h1 {
+    font-size: 28px;
+    color: #23282d;
+    margin-bottom: 10px;
+}
+
+.wrap > p {
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+/* Section club */
+.club-section {
+    margin-bottom: 50px;
+}
+
+/* Header du club logo + nom + bouton */
+.club-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+    padding: 0 10px;
+}
+
+.club-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.club-logo {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #e0e0e0;
+}
+
+.club-logo-placeholder {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    color: white;
+}
+
+.club-name {
+    font-size: 32px;
+    font-weight: bold;
+    color: #000;
+    margin: 0;
+}
+
+.btn-modifier {
+    background-color: #ffc107;
+    color: #000;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-modifier:hover {
+    background-color: #e0a800;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.3);
+}
+
+.btn-supprimer {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-supprimer:hover {
+    background-color: #c82333;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+
+.equipes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+/* Carte équipe */
+.equipe-card {
+    background-color: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.equipe-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    transform: translateY(-3px);
+}
+
+.equipe-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.equipe-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-modifier-equipe{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+    height: 3vh;
+    width: 3vw;
+    background-color: #2c3694;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+
+
+.btn-modifier-equipe:hover {
+    background-color: #2e28cb;
+    color: #000;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(255, 193, 7, 0.3);
+}
+
+.btn-supprimer-equipe {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+    height: 3vh;
+    width: 3vw;
+    background-color: #aa0000;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 30px;
+    font-weight: 600;
+    cursor: pointer;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-supprimer-equipe:hover {
+    background-color: #7d141d;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(220, 53, 69, 0.3);
+}
+
+.btn-manage {
+    background-color: #f0f0f0;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.btn-manage:hover {
+    background-color: #0073aa;
+    transform: rotate(90deg) scale(1.1);
+    box-shadow: 0 2px 8px rgba(0, 115, 170, 0.3);
+}
+
+.equipe-niveau {
+    font-size: 24px;
+    font-weight: bold;
+    color: #000;
+    margin: 0;
+    text-align: center;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+/* Liste des participants */
+.participants-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px 15px;
+}
+
+.participants-list li {
+    font-size: 14px;
+    color: #333;
+    padding: 4px 0;
+}
+
+.participants-list li strong {
+    font-weight: 700;
+}
+
+.participants-list li.more {
+    font-size: 24px;
+    text-align: center;
+    color: #666;
+    grid-column: span 3;
+    margin-top: 5px;
+}
+
+.equipe-card.empty {
+    grid-column: span 3;
+    text-align: center;
+    padding: 40px;
+    color: #999;
+    font-style: italic;
+}
+
+/* Message vide */
+.empty-state {
+    text-align: center;
+    padding: 60px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.empty-state h3 {
+    font-size: 20px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.empty-state p {
+    font-size: 14px;
+    color: #999;
+    margin: 8px 0;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .equipes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .club-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .equipes-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .participants-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 40px;
+    padding: 20px 0;
+}
+
+.pagination-btn {
+    min-width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    color: #333;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    padding: 0 12px;
+}
+
+.pagination-btn:hover {
+    background-color: #0073aa;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 115, 170, 0.3);
+}
+
+.pagination-btn.active {
+    background-color: #0073aa;
+    color: white;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(0, 115, 170, 0.3);
+}
+
+.pagination-btn.disabled {
+    background-color: #f5f5f5;
+    color: #ccc;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.pagination-dots {
+    color: #666;
+    padding: 0 5px;
+    font-size: 14px;
+}
+
+/* Boutons d'actions droit à l'image */
+.btn-icon-action:hover {
+    background: #135e96 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(34, 113, 177, 0.3);
+}
+
+.equipe-droit-image {
+    pointer-events: auto;
+}

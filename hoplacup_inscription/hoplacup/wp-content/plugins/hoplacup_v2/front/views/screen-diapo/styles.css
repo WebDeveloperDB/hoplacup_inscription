@@ -1,0 +1,1426 @@
+/* Styles de base harmonisés */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Rubik', sans-serif;
+    background: linear-gradient(135deg, #f0f8ff, #e6f2ff); /* Fond plus cohérent avec le coming soon */
+    color: #333;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+main {
+    flex: 1;
+    padding: 0;
+    position: relative;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #004c80, #006dba);
+    color: #fff;
+    padding: 10px 20px;
+    position: relative;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Section gauche : Logo et titre */
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.header-left img {
+    height: 80px;
+    width: auto;
+    margin-right: 15px;
+}
+
+.header-left .titre-tournoi {
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* Même ombre que coming soon */
+}
+
+/* Section centrale : Informations sur le tournoi */
+.header-center {
+    flex: 1;
+    text-align: center;
+}
+
+.header-center .tournoi-nom {
+    font-size: 2.2rem; /* Harmonisé avec coming soon */
+    margin: 0 0 10px 0;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.header-center .tournoi-status {
+    display: inline-block;
+    padding: 6px 15px;
+    background-color: #ffcc00;
+    color: #333;
+    font-weight: bold;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.header-center .periode-tournoi {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.header-center .compte-a-rebours,
+.header-center #tournoi-countdown {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ffcc00;
+    margin-top: 5px;
+}
+
+/* Section droite : Affichage de l'heure actuelle et date */
+.header-right {
+    text-align: right;
+}
+
+.header-right .horloge-server {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.header-right .date-actuelle {
+    font-size: 1.1rem;
+    opacity: 0.8;
+}
+
+/* ---- SLIDE SYSTEM STYLES ---- */
+.slides-container {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    min-height: 100%;
+
+}
+
+.phase-section {
+    padding: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.active-phase {
+    border-left: 8px solid #004c80;
+    background: linear-gradient(90deg, rgba(0, 76, 128, 0.05), transparent);
+}
+
+.semi-active-phase {
+    border-left: 8px solid #006dba;
+    background: linear-gradient(90deg, rgba(0, 109, 186, 0.05), transparent);
+}
+
+/* Styles pour les titres */
+h2 {
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+    color: #004c80;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+h2:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 4px;
+    background: linear-gradient(90deg, #004c80, #006dba);
+    border-radius: 2px;
+}
+
+h3 {
+    font-size: 1.8rem;
+    text-align: center;
+    color: #004c80;
+}
+
+h4 {
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 10px;
+    color: #006dba;
+}
+
+/* Styles pour les slides */
+.poule-slide {
+    position: absolute;
+    width: 100%;
+    padding: 0 20px;
+    left: 0;
+    opacity: 0;
+    transition: transform 1s ease, opacity 0.8s ease;
+    transform: translateX(100%); /* Commence hors écran à droite */
+}
+
+.poule-slide.active {
+    opacity: 1;
+    transform: translateX(0); /* Visible au centre */
+    z-index: 2;
+}
+
+.poule-slide.previous {
+    opacity: 0;
+    transform: translateX(-100%); /* Sort vers la gauche */
+    z-index: 1;
+}
+
+.poule-slide.next {
+    opacity: 0;
+    transform: translateX(100%); /* Attend à droite */
+    z-index: 1;
+}
+
+.poule-slide.offscreen {
+    opacity: 0;
+    transform: translateX(200%); /* Complètement hors écran */
+    z-index: 0;
+}
+
+/* Conteneur principal de la slide */
+.slide-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    padding-top: 20px;
+}
+
+/* En-tête de la slide */
+.slide-header {
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #eaeaea;
+    flex-shrink: 0;
+}
+
+/* Conteneur des tableaux : prend toute la hauteur restante */
+.tables-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    overflow-x: auto;
+    flex-wrap: wrap;
+    flex: 1 1 auto; /* <-- ceci prend le reste de la hauteur */
+    min-height: 0;  /* nécessaire pour que le scroll fonctionne correctement */
+}
+
+/* Conteneur des tableaux : prend toute la hauteur restante */
+.tables-container {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    overflow-x: auto;
+    flex-wrap: wrap;
+    flex: 1 1 auto;
+    min-height: 0;  /* nécessaire pour que le scroll fonctionne correctement */
+}
+
+/* Chaque tableau s'adapte en hauteur */
+.table-diapo {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    height: 100%;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+    min-height: 0; /* pour que le scroll fonctionne correctement */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    font-size: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* En-tête du tableau */
+thead {
+    background: linear-gradient(90deg, #004c80, #006dba);
+    color: white;
+    display: table;
+    table-layout: fixed;
+    width: 100%;
+}
+
+.team-logo {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 0 2px rgba(0,0,0,0.15);
+    margin-right: 5px;
+    vertical-align: middle;
+}
+  
+/* Contenu scrollable */
+tbody {
+    display: block;
+    overflow-y: auto;
+    flex: 1 1 auto;
+    overflow: hidden;
+}
+
+/* Pour que chaque ligne suive le layout */
+tbody tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+/* Cellules d'en-tête */
+th {
+    padding: 12px 8px;
+    font-weight: 600;
+    text-align: center;
+    font-size: 1.1rem;
+    white-space: nowrap;
+}
+
+/* Cellules de données */
+td {
+    padding: 12px 0;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    white-space: nowrap;
+}
+
+/* Fix pour la première colonne - cohérence entre th et td */
+td:nth-child(1),
+th:nth-child(1) {
+    text-align: center;
+    width: 100px; /* Largeur fixe */
+}
+
+/* Fix pour la deuxième colonne (team name) - cohérence entre th et td */
+td:nth-child(2),
+th:nth-child(2) {
+    text-align: center; /* Alignement cohérent */
+    width: 100px; /* Largeur fixe */
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Spécifique au classement */
+.table-diapo.classement-container td:nth-child(1),
+.table-diapo.classement-container th:nth-child(1) {
+    width: 50px;
+}
+
+.table-diapo.classement-container td:nth-child(2),
+.table-diapo.classement-container th:nth-child(2) {
+    width: 50px;
+    text-align: center;
+}
+
+/* Taille maximale pour les logos */
+td img.team-logo {
+    max-width: 28px;
+    max-height: 28px;
+}
+
+/* Distribution responsive des tableaux selon leur nombre */
+/* 1 seul tableau : pleine largeur */
+.tables-container.table-count-1 .table-diapo {
+    width: 100%;
+}
+
+/* 2 tableaux : moitié chacun */
+.tables-container.table-count-2 .table-diapo {
+    width: calc(50% - 20px);
+}
+
+/* 3 tableaux */
+.tables-container.table-count-3 {
+    gap: 0px;
+    justify-content: space-between;
+}
+
+/* Si plus de 3 tableaux */
+.tables-container.table-count-4,
+.tables-container.table-count-5,
+.tables-container.table-count-6,
+.tables-container.table-count-7,
+.tables-container.table-count-8 {
+    gap: 0px;
+    justify-content: space-around;
+}
+
+/* 3 tableaux : distribution spéciale */
+.tables-container.table-count-3 {
+    justify-content: flex-start;
+}
+
+/* Tableau classement : 25% */
+.tables-container.table-count-3 .table-diapo.classement-container {
+    width: calc(25% - 20px);
+}
+
+/* Les deux autres : se partagent 75% => 37.5% chacun */
+.tables-container.table-count-3 .table-diapo:not(.classement-container) {
+    width: calc(37.5% - 20px);
+}
+
+/* Si plus de 3 tableaux, gestion du débordement */
+.tables-container.table-count-4 .table-diapo,
+.tables-container.table-count-5 .table-diapo,
+.tables-container.table-count-6 .table-diapo,
+.tables-container.table-count-7 .table-diapo,
+.tables-container.table-count-8 .table-diapo {
+    width: calc(50% - 20px);
+}
+
+/* Lignes paires avec un fond spécifique */
+tr:nth-child(even) {
+    background-color: #f7f9fc;
+}
+
+/* Conteneur principal pour le classement */
+.table-diapo.classement-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+    min-height: 0;
+}
+
+/* Table du classement */
+table.classement {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    font-size: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    overflow: hidden;
+}
+
+/* En-tête fixe du classement */
+table.classement thead {
+    display: table;
+    table-layout: fixed;
+    width: 100%;
+    background: linear-gradient(90deg, #004c80, #006dba);
+    color: white;
+}
+
+/* Corps scrollable du classement */
+table.classement tbody {
+    display: block;
+    overflow-y: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Lignes du classement */
+table.classement tbody tr {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+}
+
+/* Cellules d'en-tête du classement */
+table.classement th {
+    padding: 10px 6px;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Cellules de données du classement */
+table.classement td {
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    white-space: nowrap;
+}
+
+/* Colonne équipe dans le classement */
+table.classement td:nth-child(2),
+table.classement th:nth-child(2) {
+    text-align: left;
+    width: 50px;
+}
+
+.programme td:nth-child(3), .programme td:nth-child(5) {
+    width: 100%;
+    text-align: center; /* Alignement cohérent entre th et td */
+}
+
+.table-diapo.classement-container td:nth-child(3),
+.table-diapo.classement-container th:nth-child(3) {
+    width: 120px; /* Largeur fixe */
+    text-align: left;
+}
+
+/* Style du logo dans le classement */
+table.classement .team-logo {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    border-radius: 4px;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.1);
+    vertical-align: middle;
+}
+
+/* Nom d'équipe dans le classement */
+table.classement .team-name {
+    font-weight: 500;
+    vertical-align: middle;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* Styles pour les noms des équipes dans le programme */
+.programme .team-name {
+    text-align: center; /* Centré par défaut */
+    font-weight: 500;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    width: 150px;
+    white-space: nowrap;
+    display: inline-block; /* Pour que width s'applique correctement */
+}
+
+/* Alignement cohérent pour les colonnes 3 et 5 du programme */
+.programme td:nth-child(3),
+.programme th:nth-child(3),
+.programme td:nth-child(5),
+.programme th:nth-child(5) {
+    text-align: center;
+}
+
+/* Conteneur pour les scores */
+.score-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+/* Boîte de score */
+.score-box {
+    background-color: #eef5ff;
+    border: 1px solid #cce5ff;
+    border-radius: 4px;
+    padding: 2px 8px;
+    min-width: 30px;
+    display: inline-block;
+    font-weight: 600;
+}
+
+/* Texte VS entre les scores */
+.vs {
+    font-size: 0.8rem;
+    color: #666;
+}
+
+/* Styles pour les matchs joués */
+.match-played {
+    background-color: #e8f4ff !important;
+}
+
+.qualified td {
+    font-weight: 600;
+}
+
+/* Highlight pour les points */
+.highlight {
+    font-weight: 700;
+    color: #004c80;
+}
+
+/* Styles pour les logos d'équipes dans les diapositives */
+.diapo-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+/* Responsive design : grands écrans */
+@media (min-width: 1200px) {
+    .tables-container.table-count-3 .table-diapo {
+        width: calc(33.3333% - 20px);
+    }
+
+    .tables-container.table-count-2 .table-diapo {
+        width: calc(50% - 20px);
+    }
+
+    .tables-container.table-count-1 .table-diapo {
+        width: 100%;
+    }
+
+    th {
+        font-size: 1.2rem; 
+        padding: 15px 10px; 
+    }
+
+    td {
+        font-size: 1.1rem; 
+        padding: 14px 0; 
+    }
+
+    .team-logo {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/* Tablettes et écrans moyens */
+@media (max-width: 1199px) {
+    .tables-container.table-count-3 .table-diapo,
+    .tables-container.table-count-2 .table-diapo,
+    .tables-container.table-count-1 .table-diapo {
+        width: 100%;
+    }
+
+    th {
+        font-size: 1rem; 
+        padding: 10px 6px; 
+    }
+
+    td {
+        font-size: 0.95rem; 
+        padding: 8px 0; 
+    }
+
+    .team-logo {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+/* Mobiles et petits écrans */
+@media (max-width: 767px) {
+    table.classement td:nth-child(3) {
+        text-align: left; 
+    }
+
+    th, td {
+        font-size: 0.9rem; 
+        padding: 8px 0;
+    }
+
+    .team-logo {
+        width: 18px;
+        height: 18px;
+    }
+
+    .table-diapo {
+        flex: 1 1 auto;
+    }
+    
+    /* Amélioration de la lisibilité sur mobile */
+    .programme .team-name {
+        width: 120px; /* Plus petit sur mobile */
+    }
+}
+/* Navigation des slides */
+.slide-navigation {
+    position: absolute;
+    top: 102.5px;
+    right: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    z-index: 10;
+}
+
+.nav-button {
+    background-color: rgba(0, 76, 128, 0.7);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.5rem;
+    transition: background-color 0.3s;
+}
+
+.nav-button:hover {
+    background-color: rgba(0, 76, 128, 1);
+}
+
+.slide-indicators {
+    display: flex;
+    gap: 8px;
+}
+
+.slide-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(0, 76, 128, 0.3);
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.slide-indicator:hover {
+    background-color: rgba(0, 76, 128, 0.5);
+}
+
+.slide-indicator.active {
+    background-color: rgba(0, 76, 128, 1);
+    transform: scale(1.2);
+}
+
+/* Loader et informations d'absence de données */
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 50vh;
+    gap: 20px;
+}
+
+.loader {
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #004c80;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Styles modifiés pour l'écran Coming Soon */
+.coming-soon-screen {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    color: #004c80; 
+    z-index: 100; 
+    overflow: hidden;
+}
+
+
+/* Contenu principal de l'écran coming soon */
+.coming-soon-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+}
+
+.water-animation {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    margin-bottom: 30px;
+}
+
+.water-waves-container {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 80px;
+    overflow: hidden;
+}
+
+.water-wave {
+    position: absolute;
+    bottom: 0;
+    width: 200%;
+    height: 100%;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(0,109,186,0.4)" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,117.3C960,107,1056,149,1152,149.3C1248,149,1344,107,1392,85.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+    background-repeat: repeat-x;
+    background-size: 50% 100%;
+}
+
+.wave1 {
+    animation: wave 20s linear infinite;
+    z-index: 1;
+    opacity: 0.7;
+}
+
+.wave2 {
+    animation: wave 15s linear infinite reverse;
+    z-index: 2;
+    opacity: 0.5;
+    bottom: 10px;
+}
+
+@keyframes wave {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.water-polo-logo {
+    width: 100px;
+    height: 100px;
+    position: absolute;
+    left: 50%;
+    top: 25%;
+    transform: translateX(-50%);
+    animation: float 3s ease-in-out infinite;
+    z-index: 10;
+}
+
+/* Animation de flottement */
+@keyframes float {
+    0% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-15px); }
+    100% { transform: translateX(-50%) translateY(0); }
+}
+
+
+.coming-soon-title {
+    font-size: 3rem;
+    margin-bottom: 30px;
+    font-weight: bold;
+    color: #004c80; /* Couleur harmonisée avec le reste de l'interface */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.message-rotate {
+    font-size: 1.8rem;
+    margin: 20px 0;
+    font-weight: 500;
+    transition: opacity 0.5s ease;
+    text-align: center;
+    color: #006dba; /* Bleu moyen pour meilleure lisibilité */
+}
+
+.info-message {
+    font-size: 1.2rem;
+    color: #555;
+    margin-top: 30px;
+    text-align: center;
+}
+
+
+
+
+/* Media queries pour la réactivité */
+@media screen and (max-width: 1200px) {
+    .tables-container {
+        flex-direction: column;
+    }
+    
+}
+
+@media screen and (max-width: 992px) {
+    header, .coming-soon-header {
+        flex-direction: column;
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    .header-left, .logo-container {
+        justify-content: center;
+    }
+    
+    .header-right, .time-display {
+        text-align: center;
+        width: 100%;
+    }
+    
+    .coming-soon-title {
+        font-size: 2.5rem;
+    }
+    
+    .message-rotate {
+        font-size: 1.5rem;
+    }
+    
+    .server-time, .horloge-server {
+        font-size: 1.5rem;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .header-left img, .logo-container img {
+        height: 60px;
+    }
+    
+    .header-center .tournoi-nom, .tournament-info h1 {
+        font-size: 1.8rem;
+    }
+    
+    .coming-soon-title {
+        font-size: 2rem;
+    }
+    
+    .water-polo-ball {
+        width: 80px;
+        height: 80px;
+    }
+    
+    
+    h2 {
+        font-size: 1.8rem;
+    }
+    
+    h3 {
+        font-size: 1.5rem;
+    }
+    
+    h4 {
+        font-size: 1.3rem;
+    }
+    
+    table {
+        font-size: 0.9rem;
+    }
+
+    
+    td {
+        padding: 8px 0;
+    }
+}
+
+/* Media Queries pour l'affichage sur grand écran TV */
+@media screen and (min-width: 1600px) {
+
+    table {
+        font-size: 1.3rem;
+    }
+    
+    th {
+        font-size: 1.4rem;
+        padding: 15px 10px;
+    }
+    
+    td {
+        padding: 15px 10px;
+    }
+    
+    .diapo-logo {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+/* Style général du footer */
+footer {
+    text-align: center;
+  }
+  
+  /* Conteneur des logos de sponsors */
+  .sponsors {
+    display: flex;
+    flex-wrap: wrap;    
+    justify-content: center; 
+    align-items: center;
+    gap: 15%;           
+  }
+  
+  /* Style appliqué à chaque logo */
+  .sponsor-logo {
+    height: 50px;     
+    width: auto;          
+    transition: transform 0.3s ease; 
+  }
+  
+  /* Réglages responsive pour les petits écrans */
+  @media (max-width: 768px) {
+    .sponsor-logo {
+      max-height: 50px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    footer {
+      padding: 10px;
+    }
+    .sponsors {
+      gap: 10px;
+    }
+    .sponsor-logo {
+      max-height: 40px;
+    }
+  }
+
+
+/* ===============================
+   Sélecteur de Tournoi
+=============================== */
+.tournament-selector {
+    padding: 2rem;
+    margin: 2rem auto;
+    max-width: 800px;
+    background-color: #f0f8ff;  /* Fond clair en accord avec le thème water polo */
+    border: 2px solid #005f9e;    /* Utilisation d'une couleur cohérente avec le header */
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.tournament-selector h3 {
+    font-size: 1.8rem;
+    color: #005f9e;
+    margin-bottom: 1rem;
+}
+
+.tournament-card-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 0 1rem;
+}
+
+.tournament-card {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 1rem;
+    width: 260px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-align: left;
+}
+
+.tournament-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.tournament-card.active,
+.tournament-card:focus,
+.tournament-card:active {
+    border: 2px solid #0077cc;
+    background-color: #eef7ff;
+}
+
+.tournament-card h4 {
+    font-size: 1.5rem;
+    color: #005f9e;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.tournament-card p {
+    font-size: 1rem;
+    color: #333;
+    margin: 0.3rem 0;
+}
+
+.tournament-card p strong {
+    color: #005f9e;
+}
+
+
+
+.tournament-selector-button {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 0.9em;
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.tournament-selector-button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.club-logo2{
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 4px;
+    transition: transform 0.2s ease;
+}
+
+.classement-general-container td, .castor-container td, .hopla-container td, .hamster-container td {
+        padding: 10px 0;
+}
+
+.stats-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.buts-marques,
+.buts-encaisses {
+  display: inline-block;
+  font-weight: bold;
+  border-radius: 4px;
+  padding: 0 6px;
+  font-size: 0.9em;
+  margin: 0 2px;
+}
+
+/* Marqués en vert */
+.buts-marques {
+  background-color: #b4b4b4;
+  color: #ffffff;
+}
+
+/* Encaissés en rouge */
+.buts-encaisses {
+  background-color: #b4b4b4;
+  color: #ffffff;
+}
+
+/* Styles pour l'affichage des résultats V/D/N */
+.resultats-inline {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+  }
+  
+.resultat {
+display: inline-block;
+width: 24px;
+height: 24px;
+line-height: 24px;
+text-align: center;
+margin: 0 2px;
+font-weight: bold;
+border-radius: 50%;
+}
+
+.resultat.victoire {
+background-color: #4CAF50;
+color: white;
+}
+
+.resultat.defaite {
+background-color: #F44336;
+color: white;
+}
+
+.resultat.nul {
+background-color: #FFC107;
+color: white;
+}
+
+.stats-badge{
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: transform 0.2s ease;
+}
+
+
+.points-badge{
+    background-color: #f5f9ff;
+    color: #1d4ed8;
+    border: 1px solid #dbeafe;
+}
+
+.ga-positive {
+    background-color: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.ga-negative {
+    background-color: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fee2e2;
+}
+
+.ga-neutral {
+  background-color: #f8fafc;
+  color: #334155;
+  border: 1px solid #f1f5f9;
+}
+
+/* Styles pour la slide de gestion des cas d'égalité */
+.tie-breaker-slide .tie-breaker-container {
+    padding: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.tie-breaker-slide .tie-breaker-container h4 {
+    color: #1e293b;
+    font-size: 1.2em;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-align: center;
+    border-bottom: 3px solid #3b82f6;
+    padding-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.tournament-logo {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+}
+
+.tie-breaker-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.tie-breaker-intro {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    border-left: 4px solid #3b82f6;
+    padding: 12px 15px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
+}
+
+.rule-intro {
+    color: #1e40af;
+    font-size: 0.95em;
+    line-height: 1.4;
+    margin: 0;
+    font-weight: 500;
+}
+
+.tie-breaker-rules {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    flex: 1;
+}
+
+.rule-item {
+    background: white;
+    border-radius: 8px;
+    padding: 12px 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.rule-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, currentColor 50%, transparent 100%);
+    opacity: 0.3;
+}
+
+.rule-item.priority-1 {
+    border-left-color: #dc2626;
+    color: #dc2626;
+}
+
+.rule-item.priority-2 {
+    border-left-color: #ea580c;
+    color: #ea580c;
+}
+
+.rule-item.priority-3 {
+    border-left-color: #d97706;
+    color: #d97706;
+}
+
+.rule-item.priority-4 {
+    border-left-color: #65a30d;
+    color: #65a30d;
+}
+
+.rule-item.priority-5 {
+    border-left-color: #0891b2;
+    color: #0891b2;
+}
+
+.rule-item.priority-6 {
+    border-left-color: #7c3aed;
+    color: #7c3aed;
+}
+
+.rule-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.rule-number {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1em;
+    font-weight: 700;
+    flex-shrink: 0;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.rule-title {
+    font-weight: 700;
+    font-size: 1em;
+    color: #1e293b;
+    line-height: 1.2;
+}
+
+.rule-description {
+    color: #475569;
+    font-size: 0.9em;
+    line-height: 1.4;
+    font-weight: 500;
+    margin-left: 42px;
+}
+
+.tie-breaker-footer {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border: 1px solid #f59e0b;
+    border-radius: 8px;
+    padding: 10px 15px;
+    margin-top: auto;
+}
+
+.info-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-icon {
+    font-size: 1em;
+    flex-shrink: 0;
+}
+
+.info-text {
+    color: #92400e;
+    font-weight: 600;
+    font-size: 0.85em;
+    line-height: 1.3;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .tie-breaker-rules {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .tie-breaker-slide .tie-breaker-container {
+        padding: 15px;
+    }
+    
+    .tie-breaker-slide .tie-breaker-container h4 {
+        font-size: 1.1em;
+        margin-bottom: 12px;
+    }
+    
+    .rule-item {
+        padding: 10px 12px;
+    }
+    
+    .rule-description {
+        margin-left: 30px;
+        font-size: 0.8em;
+    }
+    
+    .rule-header {
+        gap: 8px;
+    }
+    
+    .rule-number {
+        width: 22px;
+        height: 22px;
+        font-size: 0.75em;
+    }
+    
+    .rule-title {
+        font-size: 0.9em;
+    }
+}
+
+/* Animation pour l'apparition des règles */
+.tie-breaker-slide.active-poule .rule-item {
+    animation: fadeInUp 0.6s ease forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.tie-breaker-slide.active-poule .rule-item.priority-1 { animation-delay: 0.1s; }
+.tie-breaker-slide.active-poule .rule-item.priority-2 { animation-delay: 0.2s; }
+.tie-breaker-slide.active-poule .rule-item.priority-3 { animation-delay: 0.3s; }
+.tie-breaker-slide.active-poule .rule-item.priority-4 { animation-delay: 0.4s; }
+.tie-breaker-slide.active-poule .rule-item.priority-5 { animation-delay: 0.5s; }
+.tie-breaker-slide.active-poule .rule-item.priority-6 { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
